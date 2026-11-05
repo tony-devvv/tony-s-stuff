@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroMouse Pro — Precisione, comfort e velocità per il tuo lavoro</title>
+  <meta name="description" content="AeroMouse Pro: mouse wireless ergonomico con sensore da 16.000 DPI, connessione tripla, batteria fino a 70 giorni e garanzia di rimborso entro 30 giorni." />
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a30;
+      --accent: #4f7cff;
+      --accent-2: #22d3ee;
+      --text: #eef2ff;
+      --muted: #a8b3cf;
+      --success: #22c55e;
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(100% - 40px, var(--max));
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 16, 32, .88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 14px 26px;
+      font-size: 16px;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04122b;
+      box-shadow: 0 12px 30px rgba(79,124,255,.28);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.2);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 72px 0 56px;
+      background:
+        radial-gradient(700px 400px at 80% 10%, rgba(79,124,255,.22), transparent),
+        radial-gradient(600px 400px at 10% 80%, rgba(34,211,238,.16), transparent);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(79,124,255,.14);
+      border: 1px solid rgba(79,124,255,.35);
+      color: #c7d7ff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.05;
+      letter-spacing: -.035em;
+      margin: 20px 0 16px;
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      font-size: 19px;
+      max-width: 560px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin: 26px 0 18px;
+    }
+
+    .price {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+
+    .old-price {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .discount {
+      background: rgba(34,197,94,.15);
+      color: #86efac;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .cta-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .assurance {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .assurance span { display: flex; align-items: center; gap: 7px; }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .stars { color: #fbbf24; letter-spacing: 2px; }
+
+    .hero-visual {
+      position: relative;
+      background: linear-gradient(145deg, #16223f, #0d1428);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 28px;
+      padding: 36px;
+      min-height: 460px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .mouse-art {
+      width: min(320px, 70%);
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(160deg, #dfe7ff, #8fa4d8);
+      border-radius: 48% 48% 42% 42% / 58% 58% 42% 42%;
+      box-shadow:
+        inset 0 -20px 40px rgba(0,0,0,.22),
+        0 40px 80px rgba(0,0,0,.45);
+      position: relative;
+    }
+
+    .mouse-art::before {
+      content: "";
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 34%;
+      background: rgba(11,16,32,.25);
+      border-radius: 999px;
+    }
+
+    .mouse-art::after {
+      content: "";
+      position: absolute;
+      top: 16%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 22px var(--accent-2);
+    }
+
+    .floating-badge {
+      position: absolute;
+      background: rgba(18,26,48,.92);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .badge-1 { top: 28px; left: 24px; }
+    .badge-2 { bottom: 28px; right: 24px; }
+
+    section { padding: 76px 0; }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 42px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 44px);
+      letter-spacing: -.03em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .section-head p { color: var(--muted); font-size: 18px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(79,124,255,.16);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 { font-size: 20px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 15px; }
+
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .spec {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .spec strong {
+      display: block;
+      font-size: 30px;
+      letter-spacing: -.03em;
+      margin-bottom: 6px;
+    }
+
+    .spec span { color: var(--muted); font-size: 14px; }
+
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .review {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .review p { color: var(--muted); margin: 12px 0 18px; }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #04122b;
+    }
+
+    .comparison {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .comparison th,
+    .comparison td {
+      padding: 18px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      font-size: 15px;
+    }
+
+    .comparison th {
+      background: rgba(255,255,255,.04);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+
+    .comparison td:first-child { color: var(--muted); }
+    .highlight { color: #fff; font-weight: 700; }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      padding: 20px 24px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; color: var(--accent); font-size: 22px; }
+    .faq-item[open] summary::after { content: "–"; }
+    .faq-item p { padding: 0 24px 22px; color: var(--muted); }
+
+    .final-cta {
+      background: linear-gradient(135deg, rgba(79,124,255,.18), rgba(34,211,238,.12));
+      border: 1px solid rgba(79,124,255,.3);
+      border-radius: 28px;
+      padding: 56px 40px;
+      text-align: center;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 34px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .grid-3,
+      .reviews { grid-template-columns: 1fr; }
+
+      .specs { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .hero { padding-top: 48px; }
+      .final-cta { padding: 40px 22px; }
+    }
+    /* Modifica esclusivamente il riquadro con la foto del mouse. */
+    .hero-visual.hero-visual-photo {
+    padding: 0;
+    min-height: 0;
+    display: block;
+    overflow: hidden;
+    border-radius: 28px;
+    background: #10151c;
+    }
+
+    .hero-visual-photo .mouse-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    }
+
+
+    #video-prodotto {
+        padding: 48px 0;
+    }
+
+    #video-prodotto .section-head {
+        margin-bottom: 28px;
+    }
+
+    .video-wrapper {
+        max-width: 960px;
+        margin-inline: auto;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 24px;
+        background: #080c15;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+    }
+
+    .video-wrapper video {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .video-cta {
+        display: flex;
+        justify-content: center;
+        margin-top: 28px;
+    }
+
+    @media (max-width: 600px) {
+    .video-wrapper {
+        border-radius: 16px;
+    }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top">
+      <span class="logo">🖱️</span>
+      AeroMouse
+    </a>
+
+    <nav class="nav-links">
+      <a href="#vantaggi">Vantaggi</a>
+      <a href="#specifiche">Specifiche</a>
+      <a href="#recensioni">Recensioni</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <a class="btn btn-primary" href="#acquista">Acquista ora</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">⚡ Offerta di lancio — spedizione gratuita</span>
+
+        <h1>Il mouse che lavora alla velocità delle tue mani.</h1>
+
+        <p class="lead">
+          <strong>AeroMouse Pro</strong> unisce ergonomia avanzata, precisione da 16.000 DPI
+          e connessione tripla per passare senza attriti tra PC, Mac e tablet.
+        </p>
+
+        <div class="price-row">
+          <span class="price">€59,90</span>
+          <span class="old-price">€89,90</span>
+          <span class="discount">-33%</span>
+        </div>
+
+        <div class="cta-box">
+          <a class="btn btn-primary" href="#acquista">Acquista AeroMouse Pro</a>
+          <a class="btn btn-ghost" href="#specifiche">Vedi specifiche</a>
+        </div>
+
+        <div class="assurance">
+          <span>✅ Reso gratuito entro 30 giorni</span>
+          <span>🔒 Pagamento sicuro</span>
+          <span>🚚 Consegna in 2-4 giorni lavorativi</span>
+        </div>
+
+        <div class="rating">
+          <span class="stars">★★★★★</span>
+          <span><strong>4,8/5</strong> · 1.248 recensioni verificate</span>
+        </div>
+      </div>
+
+        <div class="hero-visual hero-visual-photo">
+        <img
+            src="Gemini_Generated_Image_cok4sicok4sicok4.jpg"
+            alt="Mouse AURA nero con dettagli luminosi blu e viola su una scrivania"
+            class="mouse-photo"
+            fetchpriority="high"
+            decoding="async"
+            width="1408"
+            height="768"
+        />
+        </div>
+    </div>
+  </section>
+
+  <section id="video-prodotto" aria-labelledby="titolo-video">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="titolo-video">Guarda il mouse in azione</h2>
+      <p>
+        Scopri il design e i dettagli del prodotto nel video di presentazione.
+      </p>
+    </div>
+
+    <div class="video-wrapper">
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        poster="Gemini_Generated_Image_cok4sicok4sicok4.jpg"
+        aria-label="Video promozionale del mouse"
+      >
+        <source src="aura-1000-spot-per-landing-page-rev32-1920x1080-30fps-watermarked.mp4" type="video/mp4" />
+
+        Il tuo browser non supporta la riproduzione del video.
+        <a href="aura-1000-spot-per-landing-page-rev32-1920x1080-30fps-watermarked.mp4">Apri il video promozionale</a>.
+      </video>
+    </div>
+
+    <div class="video-cta">
+      <a class="btn btn-primary" href="#acquista">
+        Vai all’acquisto
+      </a>
+    </div>
+  </div>
+</section>
+
+  <section id="vantaggi">
+    <div class="container">
+      <div class="section-head">
+        <h2>Progettato per chi lo usa tutto il giorno</h2>
+        <p>Ogni dettaglio è pensato per ridurre l’affaticamento, aumentare la precisione e semplificare il passaggio tra dispositivi.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon">🫱</div>
+          <h3>Ergonomia naturale</h3>
+          <p>La forma scultorea sostiene il palmo e favorisce una presa neutra, utile durante lunghe sessioni di lavoro o gaming.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">🎯</div>
+          <h3>Precisione regolabile</h3>
+          <p>Sensore ottico fino a 16.000 DPI con quattro livelli rapidi: 800, 1.600, 4.000 e 16.000 DPI.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">🔁</div>
+          <h3>Tre dispositivi, un clic</h3>
+          <p>Connessione Bluetooth 5.2, ricevitore USB 2,4 GHz e cavo USB-C. Passa da un dispositivo all’altro con un pulsante dedicato.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">🔋</div>
+          <h3>Batteria longeva</h3>
+          <p>Fino a 70 giorni con un uso misto e ricarica completa tramite USB-C in circa 90 minuti.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">🤫</div>
+          <h3>Clic silenziosi</h3>
+          <p>Switch progettati per ridurre il rumore: ideali per ufficio, riunioni e lavoro condiviso.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">🛡️</div>
+          <h3>Costruito per durare</h3>
+          <p>Struttura rinforzata, pulsanti testati per 10 milioni di clic e garanzia italiana di 24 mesi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="specifiche">
+    <div class="container">
+      <div class="section-head">
+        <h2>Specifiche tecniche</h2>
+        <p>Dati chiari per scegliere con consapevolezza, senza promesse vaghe.</p>
+      </div>
+
+      <div class="specs">
+        <div class="spec">
+          <strong>16.000</strong>
+          <span>DPI massimi</span>
+        </div>
+        <div class="spec">
+          <strong>70 giorni</strong>
+          <span>Autonomia stimata</span>
+        </div>
+        <div class="spec">
+          <strong>3</strong>
+          <span>Modalità di connessione</span>
+        </div>
+        <div class="spec">
+          <strong>98 g</strong>
+          <span>Peso</span>
+        </div>
+      </div>
+
+      <br />
+
+      <table class="comparison">
+        <thead>
+          <tr>
+            <th>Caratteristica</th>
+            <th>AeroMouse Pro</th>
+            <th>Mouse standard</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sensore</td>
+            <td class="highlight">16.000 DPI regolabili</td>
+            <td>1.000-2.400 DPI</td>
+          </tr>
+          <tr>
+            <td>Connessione</td>
+            <td class="highlight">Bluetooth, 2,4 GHz e USB-C</td>
+            <td>USB o Bluetooth</td>
+          </tr>
+          <tr>
+            <td>Dispositivi accoppiabili</td>
+            <td class="highlight">Fino a 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>Ricarica</td>
+            <td class="highlight">USB-C rapida</td>
+            <td>Batterie sostituibili</td>
+          </tr>
+          <tr>
+            <td>Garanzia</td>
+            <td class="highlight">24 mesi</td>
+            <td>12 mesi</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="recensioni">
+    <div class="container">
+      <div class="section-head">
+        <h2>Cosa dicono i clienti</h2>
+        <p>Recensioni verificate di utenti che usano AeroMouse Pro ogni giorno.</p>
+      </div>
+
+      <div class="reviews">
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <p>“Dopo otto ore al computer non avverto più la tensione al polso. Il passaggio tra PC e tablet è immediato.”</p>
+          <div class="review-author">
+            <div class="avatar">MR</div>
+            <div><strong>Marta R.</strong><br />Graphic designer · Milano</div>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <p>“Precisissimo anche su superfici difficili. La batteria dura davvero molto e la ricarica USB-C è comodissima.”</p>
+          <div class="review-author">
+            <div class="avatar">LB</div>
+            <div><strong>Luca B.</strong><br />Sviluppatore · Torino</div>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="stars">★★★★☆</div>
+          <p>“Ottimo mouse per lavoro e browsing. Avrei gradito un custodia rigida inclusa, ma la qualità costruttiva è eccellente.”</p>
+          <div class="review-author">
+            <div class="avatar">SC</div>
+            <div><strong>Sara C.</strong><br />Project manager · Bologna</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>Domande frequenti</h2>
+        <p>Tutto ciò che devi sapere prima dell’acquisto.</p>
+      </div>
+
+      <details class="faq-item" open>
+        <summary>È compatibile con Windows, macOS e Linux?</summary>
+        <p>Sì. AeroMouse Pro funziona con Windows 10/11, macOS 11 o successivi, ChromeOS e le principali distribuzioni Linux. Non è richiesto alcun software obbligatorio.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Posso usarlo mentre è in carica?</summary>
+        <p>Sì. Collegandolo tramite USB-C puoi continuare a utilizzarlo in modalità cablata mentre si ricarica.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Come funziona la garanzia e il reso?</summary>
+        <p>Hai 30 giorni per il reso gratuito e 24 mesi di garanzia contro difetti di fabbricazione. Per attivare il reso contatta l’assistenza dall’email indicata nell’ordine.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>È adatto anche al gaming?</summary>
+        <p>È ottimo per gaming casual, strategia, produttività e uso professionale. Per eSports competitivi ad alto polling rate potrebbe essere preferibile un mouse gaming dedicato.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="acquista">
+    <div class="container">
+      <div class="final-cta">
+        <h2>Prova AeroMouse Pro senza rischi</h2>
+        <p style="color:var(--muted); max-width:640px; margin:12px auto 26px;">
+          €59,90 invece di €89,90. Spedizione gratuita, reso entro 30 giorni e garanzia di 24 mesi.
+        </p>
+
+        <a class="btn btn-primary" href="/checkout?product=aeromouse-pro">
+          Aggiungi al carrello — €59,90
+        </a>
+
+        <p style="margin-top:16px; color:var(--muted); font-size:14px;">
+          🔒 Checkout protetto · 💳 Visa, Mastercard, PayPal, Apple Pay · ↩️ Reso gratuito
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <strong>AeroMouse</strong><br />
+      Precisione e comfort per il lavoro moderno.
+    </div>
+
+    <div>
+      Assistenza: <a href="mailto:supporto@aeromouse.it">supporto@aeromouse.it</a><br />
+      Resi · Spedizioni · Privacy · Termini
+    </div>
+
+    <div>
+      © 2026 AeroMouse S.r.l.<br />
+      P.IVA 00000000000
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
