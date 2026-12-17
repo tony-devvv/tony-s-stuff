@@ -1,0 +1,8 @@
+{
+  "name": "treni-ponte",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ponte https verso le API non ufficiali di ViaggiaTreno, per il widget Diario tratte",
+  "engines": { "node": ">=18" }
+}

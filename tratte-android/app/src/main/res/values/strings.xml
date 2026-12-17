@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tratte</string>
+    <string name="widget_name">Tratte</string>
+    <string name="widget_description">Viaggi del mese e treni di oggi</string>
+
+    <string name="diary_title">Tratte</string>
+    <string name="action_add">Aggiungi tratta</string>
+    <string name="action_board">Partenze</string>
+    <string name="action_stats">Statistiche</string>
+    <string name="action_settings">Impostazioni</string>
+    <string name="action_refresh">Aggiorna</string>
+    <string name="action_back">Indietro</string>
+    <string name="action_repeat">Ripeti oggi</string>
+    <string name="action_return">Aggiungi il ritorno</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_save">Salva</string>
+    <string name="action_more">Altre azioni</string>
+    <string name="action_continue">Continua</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="previous_month">Mese precedente</string>
+    <string name="next_month">Mese successivo</string>
+
+    <string name="empty_diary">Nessuna tratta</string>
+    <string name="add_hint">Es. 9810, oppure Bologna 7:12 - Milano 8:20 €12</string>
+    <string name="add_title">Nuova tratta</string>
+    <string name="add_examples">Numero del treno, stazioni, orari, data (domani, lun 22/12) e prezzo, in qualsiasi ordine.</string>
+    <string name="next_none">Nessun viaggio in programma</string>
+    <string name="frequent">Frequenti</string>
+
+    <string name="board_title">Partenze</string>
+    <string name="board_station_hint">Cerca una stazione</string>
+    <string name="board_empty">Nessuna partenza</string>
+    <string name="board_no_station">Scegli una stazione per vedere le partenze</string>
+    <string name="board_add">Aggiungi treno %1$s</string>
+
+    <string name="stats_title">Statistiche</string>
+    <string name="stats_trips">Viaggi</string>
+    <string name="stats_time">Tempo in viaggio</string>
+    <string name="stats_avg">Durata media</string>
+    <string name="stats_km">Km stimati</string>
+    <string name="stats_spend">Spesa</string>
+    <string name="stats_punctuality">Puntualità</string>
+    <string name="stats_delay">Ritardo accumulato</string>
+    <string name="stats_history">Ultimi 6 mesi</string>
+    <string name="stats_none">—</string>
+
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_home">Stazione di casa</string>
+    <string name="settings_home_none">Non impostata</string>
+    <string name="settings_notifications">Avvisi su ritardi e binari</string>
+    <string name="settings_notifications_desc">Controlla i treni di oggi ogni 15 minuti circa.</string>
+    <string name="settings_geofence">Riconosci le stazioni</string>
+    <string name="settings_geofence_desc">Quando sei in una delle tue stazioni, ti propone di registrare il viaggio. Usa la posizione anche in background; i dati restano sul telefono.</string>
+    <string name="settings_geofence_rationale">Per riconoscere le stazioni anche con l\'app chiusa serve l\'accesso alla posizione \"Consenti sempre\". Puoi revocarlo quando vuoi dalle impostazioni di Android.</string>
+    <string name="settings_export">Esporta in CSV</string>
+    <string name="settings_source">Dati dei treni: ViaggiaTreno (fonte non ufficiale). Gli orari possono differire da quelli effettivi.</string>
+    <string name="settings_privacy">Informativa privacy</string>
+    <string name="settings_version">Versione %1$s</string>
+
+    <string name="status_planned">in programma</string>
+    <string name="status_on_time">In orario</string>
+    <string name="status_delayed">+%1$d min</string>
+    <string name="status_travelling">In viaggio</string>
+    <string name="status_passed">Passato</string>
+    <string name="status_cancelled">Soppresso</string>
+
+    <string name="channel_trains">Ritardi e binari</string>
+    <string name="channel_trains_desc">Cambi di orario, binario e soppressioni dei tuoi treni di oggi</string>
+    <string name="channel_stations">Stazioni</string>
+    <string name="channel_stations_desc">Proposte di registrare un viaggio quando sei in stazione</string>
+    <string name="notif_station_title">Sei a %1$s</string>
+    <string name="notif_station_text">Tocca per vedere le partenze e registrare il viaggio</string>
+
+    <string name="error_network">Impossibile aggiornare: controlla la connessione</string>
+    <string name="error_train_not_found">Treno %1$s non trovato oggi</string>
+</resources>
