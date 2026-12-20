@@ -1,0 +1,17 @@
+{"harness": "2.0", "platform": "android", 
+  "name": "Anno in punti",
+  "prompt": "Widget per Nothing Phone 3A interamente in stile Nothing: dot-matrix, monocromo, un solo accento rosso. Ispirato ai widget più di tendenza.",
+  "look": {
+    "level": 3,
+    "style": "Dot bar progress",
+    "manner": true,
+    "idea": "Quanti giorni mancano alla fine dell'anno",
+    "hero": "I giorni rimasti come cifre dot-matrix, con la barra di punti dell'anno e oggi in rosso",
+    "archetype": "dots",
+    "palette": "monocromo: fondo chiaro e inchiostro nero di giorno, nero puro e bianco di notte, punti spenti grigi, un solo rosso",
+    "type": "default; cifre eroe disegnate a punti 5x7, etichetta 15, meta 13"
+  },
+  "hosts": [],
+  "connector": null,
+  "updates": [{"kind": "clock", "origin": "inferred", "every": 1440}]
+}

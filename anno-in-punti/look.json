@@ -1,0 +1,16 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "days left in the year as the hero, share of the year gone, today's date and week number, each day of the year as a dot with today lit",
+  "asked": "interamente in stile Nothing: dot-matrix, monocromo, un solo accento rosso",
+  "theme": null,
+  "manner": "dot-matrix: monochrome black and white grid of dots, one red accent dot",
+  "play": false,
+  "build": "holidays",
+  "ideas": [
+    {"name": "Year in dots", "body": "count layout: hero days left, under it the year as a grid of dots, past dots white, future dim, today red", "move": "dots", "holds": "each dot a day, lit dots days gone, red dot today", "own": false, "ground": "#000000 #FFFFFF #2A2A2A #D71921, dark twin #000000", "rows": "no rows, one grid", "fit": 5, "calm": false},
+    {"name": "Dot bar progress", "body": "level layout: big percent, one row of 20 dots filling with the year", "move": "level", "holds": "filled dots the share of the year gone, red the current one", "own": false, "ground": "#000000 #FFFFFF #2A2A2A #D71921, dark twin #000000", "rows": "none", "fit": 4, "calm": false},
+    {"name": "Month dots", "body": "keys layout: 12 small month blocks of dots, current month with red today", "move": "keys", "holds": "each block a month, each dot a day", "own": false, "ground": "#000000 #FFFFFF #2A2A2A #D71921, dark twin #000000", "rows": "none", "fit": 3, "calm": false},
+    {"name": "Plain count", "body": "count layout: days left large, date and percent below, one red dot", "move": "digits", "holds": "number is days left", "own": false, "ground": "#000000 #FFFFFF #2A2A2A #D71921, dark twin #000000", "rows": "none", "fit": 3, "calm": true}
+  ]
+}
