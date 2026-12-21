@@ -1,0 +1,17 @@
+{"harness": "2.0", "platform": "android", 
+  "name": "Puntino",
+  "prompt": "Widget per Nothing Phone 3A interamente in stile Nothing (dot-matrix, monocromo, accento rosso): un animaletto a puntini, uno spiritello-blob. Azioni: dai da mangiare, gioca, coccola; io faccio arti marziali e voglio che simuli calci e pugni contro un sacco da boxe. Se lo trascuri si intristisce. Cresce da uovo ad adulto in circa 2 settimane. Kickboxing / Muay Thai, combo del giorno, tasto 'Mi sono allenato' per i miei allenamenti veri, cinture colorate da bianca a nera.",
+  "look": {
+    "level": 4,
+    "style": "Blob kickboxer a puntini",
+    "manner": true,
+    "idea": "Come sta Puntino e la combo di oggi al sacco",
+    "hero": "Puntino e il sacco disegnati a puntini, guantoni rossi, la cintura colorata, la parola dell'umore sopra",
+    "archetype": "picture",
+    "palette": "monocromo: fondo chiaro e inchiostro nero di giorno, nero pieno e bianco di notte, punti spenti grigi, rosso per guantoni, oggi e fascia; la cintura è l'unico altro colore",
+    "type": "default; umore 15-20 bold, righe 13, tasti 13-15 semibold"
+  },
+  "hosts": [],
+  "connector": null,
+  "updates": [{"kind": "clock", "origin": "inferred", "every": 120}]
+}

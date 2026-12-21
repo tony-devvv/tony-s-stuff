@@ -1,0 +1,16 @@
+{
+  "level": 4,
+  "use": "personal",
+  "core": "a dot-matrix pet blob that trains kickboxing on a punching bag: its stage (egg, cub, teen, adult), mood and hunger, today's combo with Punch and Kick buttons and progress, feed, play and pet, an 'I trained' button with this week's training days, belt from white to black",
+  "asked": "interamente in stile Nothing: dot-matrix, monocromo, un solo accento rosso; un animaletto a puntini (blob/spiritello) che fa calci e pugni contro un sacco da boxe",
+  "theme": null,
+  "manner": "dot-matrix: monochrome black and white grid of dots, one red accent",
+  "play": "character",
+  "build": "pet",
+  "ideas": [
+    {"name": "Blob at the bag", "body": "the blob drawn in dots beside a hanging bag that swings on a hit; under it the combo of the day as chips and Punch and Kick buttons", "move": "dots", "holds": "the blob's face the mood, its pose the last hit, the bag's swing the hit, combo chips lit as done", "own": false, "ground": "#000000 #FFFFFF #2A2A2A #D71921, dark twin #000000", "rows": "none", "fit": 5, "calm": false},
+    {"name": "Belt ladder", "body": "count layout: the belt as a band of dots that fills toward the next belt, the blob small above", "move": "level", "holds": "filled dots the xp to the next belt", "own": false, "ground": "#000000 #FFFFFF #2A2A2A #D71921, dark twin #000000", "rows": "none", "fit": 3, "calm": false},
+    {"name": "Week of training", "body": "keys layout: 7 day dots for the real trainings, the blob in the middle", "move": "keys", "holds": "each dot a day, red when trained", "own": false, "ground": "#000000 #FFFFFF #2A2A2A #D71921, dark twin #000000", "rows": "none", "fit": 3, "calm": false},
+    {"name": "Plain status", "body": "type only: name, belt, mood in words and two buttons", "move": "digits", "holds": "words", "own": false, "ground": "#000000 #FFFFFF #2A2A2A #D71921, dark twin #000000", "rows": "none", "fit": 2, "calm": true}
+  ]
+}
