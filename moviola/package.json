@@ -1,0 +1,12 @@
+{
+  "name": "moviola",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Un compilatore C++ e un debugger che viaggia nel tempo, nel browser, senza dipendenze",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test test/*.test.js",
+    "fuzz": "node test/fuzz.js 300"
+  }
+}
