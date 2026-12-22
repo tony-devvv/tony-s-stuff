@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Prezzo montascale Disopra</title>
+<meta name="claude:search" content="Landing page di Disopra, marchio dimostrativo di montascale a poltroncina: prezzo indicativo per scala dritta o con curve, calcolatore, detrazione 2026 e 2027, misure minime della scala e richiesta di sopralluogo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Montascale a poltroncina: da 3.000 € per una scala dritta, da 7.000 € se la scala gira. Tre domande e vedi la fascia di prezzo, senza lasciare il telefono.">
+<meta name="theme-color" content="#EBF2EA">
+<link rel="icon" href="img/icona.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@400;600;700&family=Gabarito:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="salta" href="#prezzo">Vai al prezzo</a>
+
+<header class="testata">
+  <a class="logo" href="#inizio" aria-label="Disopra, inizio pagina"><span>di</span><span>sopra</span></a>
+  <a class="tel" data-tel hidden></a>
+</header>
+
+<main>
+<section class="hero" id="inizio">
+  <div class="hero-testo">
+    <h1>Quanto costa un montascale? Da 3.000 euro.</h1>
+    <p>È il prezzo di partenza per una scala dritta. Se la tua gira, si parte da 7.000.</p>
+    <a class="bottone" href="#prezzo" data-evento="hero_cta">Calcola il prezzo della tua scala</a>
+    <p class="piccolo">Tre domande, senza lasciare il telefono.</p>
+  </div>
+  <div class="scena">
+    <picture>
+      <source media="(min-width:1000px)" srcset="img/hero-desk.webp" width="1760" height="940">
+      <img src="img/hero-mob.webp" width="900" height="960" alt="Una poltrona montascale rosa sale lungo una scala di graniglia, su una parete con lo zoccolo verde smaltato. In cima ci sono una porta bianca e un paio di pantofole." fetchpriority="high">
+    </picture>
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <button class="comando" type="button" data-comando hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg><span>Falla salire</span></button>
+  </div>
+</section>
+
+<section class="prezzo" id="prezzo" aria-labelledby="t-prezzo">
+  <div class="largo griglia-prezzo">
+    <div class="domande">
+      <h2 id="t-prezzo">Com’è fatta la tua scala?</h2>
+      <form id="calcolo" novalidate>
+        <fieldset>
+          <legend>Che forma ha?</legend>
+          <div class="scelte tre">
+            <label class="scelta forma"><input type="radio" name="scala" value="dritta"><img src="img/scala-dritta.webp" width="360" height="300" alt=""><span><b>Dritta</b>Una rampa sola</span></label>
+            <label class="scelta forma"><input type="radio" name="scala" value="curva"><img src="img/scala-curva.webp" width="360" height="300" alt=""><span><b>Con una curva</b>Gira o ha un pianerottolo</span></label>
+            <label class="scelta forma"><input type="radio" name="scala" value="piani"><img src="img/scala-piani.webp" width="360" height="300" alt=""><span><b>Più piani</b>Due o più livelli</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Dove si trova?</legend>
+          <div class="scelte due">
+            <label class="scelta"><input type="radio" name="luogo" value="interno"><span><b>In casa</b></span></label>
+            <label class="scelta"><input type="radio" name="luogo" value="esterno"><span><b>All’aperto</b></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Chi paga possiede la casa?</legend>
+          <p class="aiuto">Serve per la detrazione: cambia la percentuale.</p>
+          <div class="scelte">
+            <label class="scelta"><input type="radio" name="chi" value="titolare"><span><b>Sì, e ci vive chi paga o un parente stretto</b>Vale anche se la casa è tua e ci abita tua madre</span></label>
+            <label class="scelta"><input type="radio" name="chi" value="seconda"><span><b>Sì, ma è una seconda casa</b></span></label>
+            <label class="scelta"><input type="radio" name="chi" value="nontitolare"><span><b>No</b>Per esempio un figlio che convive, o chi è in affitto</span></label>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+
+    <aside class="conto" id="conto" aria-live="polite" aria-atomic="false">
+      <div class="vuoto" data-vuoto>
+        <p class="conto-titolo">Scegli la forma della scala</p>
+        <p>La cifra compare qui, senza dover lasciare un recapito.</p>
+      </div>
+      <div data-pieno hidden>
+        <p class="conto-titolo" data-nome></p>
+        <p class="cifra" data-cifra></p>
+        <p class="nota" data-nota></p>
+        <div data-detr></div>
+        <a class="bottone" href="#contatto" data-evento="conto_cta">Chiedi la cifra esatta</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="soldi" aria-labelledby="t-soldi">
+  <div class="largo griglia-soldi">
+    <div class="foto">
+      <img src="img/poltrona.webp" width="1200" height="1200" loading="lazy" alt="Primo piano della poltrona rosa ferma a metà scala: binario, seduta, braccioli e poggiapiedi.">
+      <div class="punti" data-punti></div>
+    </div>
+    <div>
+      <h2 id="t-soldi">Che cosa fa salire il prezzo</h2>
+      <ol class="voci" data-voci>
+        <li><button type="button" aria-expanded="true"><b>Il binario</b></button><p>È la voce che pesa di più. Su una scala dritta è un pezzo standard. Se la scala gira va curvato sulle tue misure, e per questo si parte da 7.000 euro invece che da 3.000.</p></li>
+        <li><button type="button" aria-expanded="false"><b>I metri</b></button><p>Più scala vuol dire più binario e più ore di montaggio. Contano i metri del percorso: il numero di piani, da solo, dice poco.</p></li>
+        <li><button type="button" aria-expanded="false"><b>La seduta e gli extra</b></button><p>Seduta che ruota all’arrivo, binario che si ripiega davanti a una porta, un secondo telecomando. Sono comodità: chiedi che siano righe separate del preventivo.</p></li>
+        <li><button type="button" aria-expanded="false"><b>Il fissaggio</b></button><p>Il binario si avvita di norma sui gradini, senza opere murarie. Se qualcuno mette in conto dei muratori per una poltroncina, chiedi perché.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="misura" aria-labelledby="t-misura">
+  <div class="largo griglia-misura">
+    <div>
+      <h2 id="t-misura">Ci passa ancora la gente?</h2>
+      <p>Misura la scala da muro a ringhiera, nel punto più stretto, e sposta il cursore.</p>
+      <label class="cursore" for="cm"><span>Larghezza della scala</span><output for="cm" data-cm>85 cm</output></label>
+      <input type="range" id="cm" min="55" max="120" value="85" step="1">
+      <p class="verdetto" data-verdetto aria-live="polite"></p>
+    </div>
+    <figure>
+      <svg class="pianta" viewBox="0 0 600 470" role="img" aria-labelledby="pianta-t"><title id="pianta-t">Sezione della scala con la poltroncina chiusa e lo spazio che resta per passare</title><g data-pianta></g></svg>
+      <figcaption>Ingombri indicativi: 35 cm da chiusa, 65 cm da aperta. Ogni modello ha i suoi.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="soldi-indietro" aria-labelledby="t-detr">
+  <div class="largo">
+    <h2 id="t-detr">La detrazione, senza sorprese</h2>
+    <div class="anni" data-anni></div>
+    <div class="righe">
+      <p><b>Il 75% non c’è più.</b> Valeva per le spese pagate entro il 31 dicembre 2025. Se un annuncio lo promette ancora, è vecchio.</p>
+      <p><b>Non è uno sconto alla cassa.</b> Paghi tutto subito e recuperi la quota in dieci anni, dalle tasse. Se chi paga versa poca IRPEF, può non riuscire a recuperarla per intero.</p>
+      <p><b>Conta quando paghi, e come.</b> Serve un bonifico con la causale prevista per i lavori in casa. Vale la data in cui dai l’ordine alla banca.</p>
+      <p><b>C’è anche il contributo del Comune.</b> Lo prevede la legge 13 del 1989 per chi ha una disabilità. La domanda si presenta entro il 1° marzo e prima di iniziare i lavori: senti il tuo Comune prima di firmare.</p>
+    </div>
+  </div>
+</section>
+
+<section class="passi" aria-labelledby="t-passi">
+  <div class="largo">
+    <h2 id="t-passi">Da qui alla prima salita</h2>
+    <ol class="gradini">
+      <li><b>Ci chiami o ti chiamiamo</b><span>Ci dici com’è la scala e chi la userà. Se una poltroncina non è la cosa giusta, meglio saperlo ora.</span></li>
+      <li><b>Misuriamo la scala</b><span>Un tecnico rileva il percorso e controlla porte, prese e passaggi.</span></li>
+      <li><b>Ricevi un prezzo scritto</b><span>Voce per voce: binario, poltrona, montaggio, IVA. Da confrontare con calma.</span></li>
+      <li><b>Montiamo</b><span>Per una scala dritta i produttori indicano circa quattro ore di lavoro.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contatto" id="contatto" aria-labelledby="t-contatto">
+  <div class="largo griglia-contatto">
+    <div>
+      <h2 id="t-contatto">Vuoi la cifra esatta?</h2>
+      <p>Per darla bisogna misurare la scala. Lascia un recapito e fissiamo il giorno.</p>
+      <p class="riassunto" data-riassunto hidden></p>
+      <p data-altri hidden></p>
+    </div>
+    <form id="richiesta" novalidate>
+      <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required><p class="errore" id="e-nome"></p></div>
+      <div class="campo"><label for="telefono">Telefono</label><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required><p class="errore" id="e-telefono"></p></div>
+      <div class="coppia">
+        <div class="campo"><label for="cap">CAP della casa</label><input id="cap" name="cap" inputmode="numeric" maxlength="5" autocomplete="postal-code" required><p class="errore" id="e-cap"></p></div>
+        <div class="campo"><label for="quando">Quando chiamarti</label><select id="quando" name="quando"><option value="mattina">Di mattina</option><option value="pomeriggio">Di pomeriggio</option><option value="sera">Dopo le 18</option></select></div>
+      </div>
+      <label class="consenso"><input type="checkbox" name="consenso" id="consenso" required><span>Potete usare questi dati per ricontattarmi su questa richiesta. <a data-privacy hidden>Informativa privacy</a></span></label>
+      <p class="errore" id="e-consenso"></p>
+      <button class="bottone" type="submit">Fissa la misura della scala</button>
+    </form>
+    <div class="esito" data-esito tabindex="-1" hidden></div>
+  </div>
+</section>
+
+<section class="domande-frequenti" aria-labelledby="t-faq">
+  <div class="largo stretto">
+    <h2 id="t-faq">Domande prima di decidere</h2>
+    <details><summary>E se manca la corrente?</summary><p>Molti modelli hanno le batterie a bordo, che si ricaricano quando la poltrona è ferma. Quante corse restano dipende dal modello: fattelo scrivere nel preventivo.</p></details>
+    <details><summary>Abito in condominio, posso montarlo?</summary><p>Per togliere le barriere architettoniche la legge prevede maggioranze più basse in assemblea. Conviene parlarne con l’amministratore prima del sopralluogo, portando le misure della scala.</p></details>
+    <details><summary>La mia scala è stretta. È un problema?</summary><p>Per una scala dritta si chiedono di solito almeno 70 centimetri, qualcosa in più se ci sono curve. Sotto questa misura va visto caso per caso, con un modello compatto.</p></details>
+    <details><summary>Serve essere invalidi per avere la detrazione?</summary><p>No. Per la detrazione sui lavori di casa l’Agenzia delle Entrate la riconosce anche se in casa non vive una persona con disabilità. L’impianto deve rispettare le regole tecniche del DM 236 del 1989.</p></details>
+    <details><summary>E per chi è in carrozzina?</summary><p>La poltroncina va bene per chi riesce a sedersi e rialzarsi. Con la carrozzina serve un servoscala a pedana, che costa di più: i prezzi pubblicati partono da 7.000 euro su scala dritta.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="piede">
+  <div class="largo">
+    <p class="logo"><span>di</span><span>sopra</span></p>
+    <p data-ragione hidden></p>
+    <p data-demo>Disopra è un marchio dimostrativo. I prezzi sono fasce indicative ricavate da quelli pubblicati nel 2026 da operatori italiani, non un’offerta.</p>
+    <p>Le regole fiscali vengono dalla guida dell’Agenzia delle Entrate di febbraio 2026. Per il tuo caso senti un CAF o un commercialista.</p>
+  </div>
+</footer>
+
+<a class="barra" href="#prezzo" data-barra hidden><span data-barra-testo>Scala dritta: da 3.000 €</span><b>Calcola</b></a>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
