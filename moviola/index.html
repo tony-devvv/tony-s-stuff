@@ -34,11 +34,11 @@
       <div class="tabs" role="tablist">
         <button role="tab" id="tab-out" aria-controls="out" aria-selected="true">Uscita</button>
         <button role="tab" id="tab-why" aria-controls="why" aria-selected="false">Perché?</button>
+        <button id="forget" class="link" hidden>Cancella i dati</button>
       </div>
       <div id="out" role="tabpanel" aria-labelledby="tab-out">
         <pre id="console"></pre>
         <form id="ask" hidden><input id="answer" autocomplete="off" aria-label="Scrivi il dato richiesto dal programma" placeholder="Il programma aspetta un dato"><button>Invio</button><button type="button" id="eof">Fine dati</button></form>
-        <button id="forget" class="link" hidden>Cancella i dati inseriti</button>
       </div>
       <div id="why" role="tabpanel" aria-labelledby="tab-why" hidden></div>
     </div>

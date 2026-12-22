@@ -20,7 +20,8 @@ await Promise.all([
     for (const w of [1280, 700, 360]) { await p.setViewportSize({ width: w, height: 800 });
       for (const v of await p.$$eval('#example option', o => o.map(x => x.value))) { await p.selectOption('#example', v); await p.waitForTimeout(120);
         for (const m of ['lines', 'calls', 'val']) await p.click(`[data-m=${m}]`);
-        assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), v + ' a ' + w); } } }),
+        assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), v + ' a ' + w);
+        assert.ok(await p.evaluate(() => [...document.querySelectorAll('.cells')].every(c => c.getBoundingClientRect().right <= document.getElementById('stage').getBoundingClientRect().right)), 'array tagliato: ' + v + ' a ' + w); } } }),
   t('avanti, indietro, tastiera, riproduzione', async p => {
     const a = await where(p); await p.click('[data-k=fwd]'); await p.waitForTimeout(60); assert.notEqual(await where(p), a); await p.click('[data-k=back]'); await p.waitForTimeout(60); assert.equal(await where(p), a);
     await p.focus('#film'); await p.keyboard.press('Home'); await p.waitForTimeout(60); assert.match(await where(p), /^Passo 0 /);
