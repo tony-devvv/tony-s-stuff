@@ -45,7 +45,7 @@ class Compiler {
     this.consts = []; this.constIdx = new Map();
     this.types = []; this.steps = []; this.funcs = []; this.byName = new Map();
     this.globals = []; this.data = []; this.gtop = GLOBALS; this.warnings = [];
-    this.structs = new Map(); this.initFrame = 0;
+    this.argStarts = new Map(); this.structs = new Map(); this.initFrame = 0;
     this.scope = { map: new Map(), up: null };
   }
   fail(m, at, h) { throw new CppError(m, at, h); }
@@ -773,8 +773,9 @@ class Compiler {
   }
   genCall(n) {
     const f = n.fn;
-    f.params.forEach((p, i) => this.genArg(n.args[i] || p.def, p.type));
-    this.line = n.line; this.emit('CALL', f.id);
+    // Dove inizia il codice di ogni argomento: serve al "perché" per sapere quali letture riguardano quale parametro.
+    const starts = f.params.map((p, i) => { const at = this.pc; this.genArg(n.args[i] || p.def, p.type); return at; });
+    this.line = n.line; this.argStarts.set(this.emit('CALL', f.id), starts);
     if (isAgg(f.ret)) { const off = this.temp(f.ret); this.emit('LEA', off); this.emit('XCH'); this.emit('COPYT', this.tix(f.ret)); this.emit('LEA', off); }
   }
   genLib(n) {
@@ -1234,7 +1235,7 @@ class Compiler {
     this.emit('CALL', main.id); this.emit('POP'); this.emit('HALT');
     return {
       code: this.code, lines: this.lines, consts: this.consts, types: this.types, steps: this.steps, funcs: this.funcs, entry: 0,
-      globals: this.globals, data: this.data, globalSize: this.gtop - GLOBALS, initFrame: init.frame, structs: this.structs, warnings: this.warnings,
+      globals: this.globals, data: this.data, globalSize: this.gtop - GLOBALS, initFrame: init.frame, structs: this.structs, argStarts: this.argStarts, warnings: this.warnings,
     };
   }
 }

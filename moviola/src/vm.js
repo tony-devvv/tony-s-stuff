@@ -188,7 +188,7 @@ export class VM {
     const a = p >= HI ? p % HI : p;
     if (!this.init[a] && code !== STR) this.uninit(a);
     const v = this.peek(code, a);
-    if (this.trace) this.trace.push({ addr: a, code, val: v, depth: this.frames.length, name: this.trace.name?.(a) });
+    if (this.trace) this.trace.push({ addr: a, code, val: v, depth: this.frames.length, name: this.trace.name?.(a), pc: this.pc });
     return v;
   }
   uninit(a) {
@@ -253,7 +253,7 @@ export class VM {
       if (t.k === 'struct') { for (const f of t.fields) this.copy(f.type, src + f.off, dst + f.off); return; }
       if (t.k === 'arr') { for (let i = 0; i < t.n; i++) this.copy(t.of, src + i * t.of.size, dst + i * t.of.size); return; }
     }
-    if (this.trace) this.trace.push({ addr: src, code: RAW, val: 0, depth: this.frames.length, name: this.trace.name?.(src) });
+    if (this.trace) this.trace.push({ addr: src, code: RAW, val: 0, depth: this.frames.length, name: this.trace.name?.(src), pc: this.pc });
     this.U8.copyWithin(dst, src, src + t.size); this.init.copyWithin(dst, src, src + t.size);
     if (t.code !== undefined) { const v = t.code === STR ? this.U32[dst >> 2] : Number(this.peek(t.code, dst)); this.rec(dst, t.size, t.code, v); }
     else if (t.k === 'struct') this.recFields(t, dst);
@@ -641,7 +641,7 @@ export class VM {
           const f = this.frames.pop(), up = this.frames.at(-1);
           while (this.salloc.length && this.allocs[this.salloc.at(-1)].base >= f.fp) this.allocs[this.salloc.pop()].died = this.tick + 1;
           if (this.tick >= this.maxTick) { this.calls.end.a[f.call] = this.stepCount; if (x && f.call < 3e5) this.calls.ret[f.call] = st.at(-1); }
-          if (this.trace && x) this.trace.push({ ret: f.call, val: st.at(-1), depth: this.frames.length });
+          if (this.trace && x) this.trace.push({ ret: f.call, val: st.at(-1), depth: this.frames.length, pc: f.ret - 2 });
           this.sp = f.fp; this.fp = up ? up.fp : this.stackBase; next = f.ret; break;
         }
         case OP.NORET: {

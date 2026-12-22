@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Moviola</title>
+<meta name="claude:search" content="Un debugger C++ che viaggia nel tempo, tutto nel browser. Scrivi un programma, lo esegue e registra ogni istante su una pellicola: la scorri avanti e indietro, vedi stack, array e puntatori cambiare, e chiedi perché una variabile vale così. Interfaccia in italiano, con esempi pronti come bubble sort, Fibonacci e liste. Simile a Python Tutor o a un visualizzatore di algoritmi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Moviola</h1>
+  <p>Il tuo C++, fotogramma per fotogramma</p>
+  <label class="pick"><span>Programma</span><select id="example"></select></label>
+</header>
+
+<main>
+  <section class="code" aria-label="Codice">
+    <div class="scroller" id="scroller">
+      <div class="gutter" id="gutter" aria-hidden="true"></div>
+      <div class="paper">
+        <pre id="marks" aria-hidden="true"></pre>
+        <pre id="paint" aria-hidden="true"></pre>
+        <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Codice C++"></textarea>
+      </div>
+    </div>
+    <div id="notes" aria-live="polite"></div>
+  </section>
+
+  <section class="table" aria-label="Memoria">
+    <div class="stage" id="stage"><div id="memory"></div><svg id="arrows" aria-hidden="true"></svg></div>
+    <div class="desk">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-out" aria-controls="out" aria-selected="true">Uscita</button>
+        <button role="tab" id="tab-why" aria-controls="why" aria-selected="false">Perché?</button>
+      </div>
+      <div id="out" role="tabpanel" aria-labelledby="tab-out">
+        <pre id="console"></pre>
+        <form id="ask" hidden><input id="answer" autocomplete="off" aria-label="Scrivi il dato richiesto dal programma" placeholder="Il programma aspetta un dato"><button>Invio</button><button type="button" id="eof">Fine dati</button></form>
+        <button id="forget" class="link" hidden>Cancella i dati inseriti</button>
+      </div>
+      <div id="why" role="tabpanel" aria-labelledby="tab-why" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="bar">
+    <div class="transport" id="transport"></div>
+    <output id="where"></output>
+    <label class="speed"><span>Velocità</span><input id="speed" type="range" min="0" max="10" step="0.1" value="4"></label>
+    <div class="modes" id="modes" role="group" aria-label="Cosa mostra la pellicola">
+      <button data-m="lines">Righe</button><button data-m="calls">Chiamate</button><button data-m="val">Valori</button>
+    </div>
+    <div class="zoom"><button id="zout" aria-label="Rimpicciolisci la pellicola">−</button><button id="zin" aria-label="Ingrandisci la pellicola">+</button><button id="zall">Tutta</button></div>
+  </div>
+  <div class="film"><canvas id="film" tabindex="0" role="slider" aria-label="Posizione nell'esecuzione" aria-valuemin="0"></canvas><div id="tip" hidden></div></div>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

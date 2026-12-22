@@ -43,8 +43,14 @@ test('perché: attraversa i return ricorsivi', () => {
   const { ins, vm } = run(prog('fibonacci').code);
   const all = ins.history(0, 1e9), w = all.find(x => ins.explain({ write: x.i }).name === 'risultato');
   const e = ins.explain({ write: w.i }); assert.deepEqual(e.sources.map(s => s.name + '=' + s.text), ['fib(8)=21']);
-  const r = ins.explain(e.sources[0]); assert.deepEqual(r.sources.map(s => s.name + '=' + s.text), ['n=8', 'fib(7)=13', 'fib(6)=8']);
+  const r = ins.explain(e.sources[0]); assert.deepEqual(r.sources.map(s => s.name + '=' + s.text), ['fib(7)=13', 'fib(6)=8']);
   assert.equal(vm.calls.fn.length, 68);
+});
+
+test('perché: un parametro dipende solo dal suo argomento', () => {
+  const { ins } = run(`int f(int p, int q) { return p * q; } int main() { int a = 2, b = 3; int r = a + f(a + 1, b); return r; }`);
+  const ev = ins.history(0, 1e9).map(w => ins.explain({ write: w.i })), by = n => ev.find(e => e.name === n).sources.map(s => s.name);
+  assert.deepEqual(by('p'), ['a']); assert.deepEqual(by('q'), ['b']); assert.deepEqual(by('r'), ['a', 'f(3, 3)']);
 });
 
 test('stato: frame, indici e heap', () => {

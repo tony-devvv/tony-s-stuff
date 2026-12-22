@@ -26,6 +26,12 @@ export class Inspector {
     }
   }
 
+  // Come text, ma di un puntatore dice a cosa punta.
+  say(code, v) {
+    if (code !== PTR || !addrOf(v)) return this.text(code, v);
+    return '→ ' + (this.nameOf(addrOf(v)) ?? hex(addrOf(v)));
+  }
+
   // Valore strutturato di un oggetto in memoria.
   read(t, a, depth = 0) {
     const vm = this.vm, o = { t, addr: a, size: t.size, type: typeName(t) };
@@ -64,7 +70,7 @@ export class Inspector {
         .reverse().map(v => ({ name: v.name, param: v.param, v: this.read(v.type, f.fp + v.off) }));
       frames.push({ name: fn.name, call: f.call, line: this.prog.lines[pc], vars });
     });
-    const globals = this.prog.globals.filter(g => !g.literal).map(g => ({ name: g.name, v: this.read(g.type, g.addr) }));
+    const globals = this.prog.globals.filter(g => !g.literal && !(g.type.cst && g.type.code !== undefined)).map(g => ({ name: g.name, v: this.read(g.type, g.addr) }));
     const heap = [];
     for (let id = 1; id < vm.nalloc && heap.length < 60; id++) {
       const a = vm.allocs[id];
@@ -201,12 +207,17 @@ export class Inspector {
   explainWrite(i) {
     const vm = this.vm, w = vm.writes, tick = w.tick.a[i], depth = w.depth.a[i], back = vm.tick;
     const step = this.stmtStart(w.step.a[i], depth);
-    const reads = this.replay(vm.steps.tick.a[step], tick + 1, depth);
-    const name = this.nameOf(w.addr.a[i]);
-    const op = this.prog.code[w.pc.a[i]];
+    let reads = this.replay(vm.steps.tick.a[step], tick + 1, depth);
+    const name = this.nameOf(w.addr.a[i]), pc = w.pc.a[i], op = this.prog.code[pc];
+    if (op === OP.CALL) { // un parametro: contano solo le letture del suo argomento
+      const f = vm.frames.at(-1), ps = this.prog.funcs[f.fn].params, off = w.addr.a[i] - f.fp, starts = this.prog.argStarts.get(pc);
+      const k = ps.findIndex(p => off >= p.off && off < p.off + p.type.size);
+      if (k >= 0) reads = this.direct(reads, starts[k], starts[k + 1] ?? pc);
+    } else reads = this.direct(reads);
+    const text = this.say(w.code.a[i], w.val.a[i]);
     vm.seekTick(back);
     return {
-      write: i, step, line: this.prog.lines[w.pc.a[i]], name, code: w.code.a[i], text: this.text(w.code.a[i], w.val.a[i]),
+      write: i, step, line: this.prog.lines[w.pc.a[i]], name, code: w.code.a[i], text,
       input: op === OP.READ || op === OP.GETLINE || op === OP.READS, sources: this.sources(reads, w.addr.a[i], op),
     };
   }
@@ -216,8 +227,14 @@ export class Inspector {
     vm.trace = null; vm.seekTick(vm.steps.tick.a[step]); vm.trace = this.tracer();
     while (vm.tick < until && vm.frames.length >= depth) vm.exec(vm.tick + 1);
     const all = vm.trace; vm.trace = null; vm.seekTick(back);
-    const reads = all.filter(r => (r.ret !== undefined ? r.ret !== c && r.depth === depth : r.depth === depth));
+    const reads = this.direct(all.filter(r => r.ret !== c && r.depth === depth));
     return { ret: c, step, line: this.prog.steps[vm.steps.info.a[step]].line, name: this.callText(c), text: this.retText(c), sources: this.sources(reads) };
+  }
+  // Tiene le letture tra lo e hi, tranne quelle servite solo a preparare gli
+  // argomenti di una chiamata: quelle arrivano al valore attraverso la chiamata.
+  direct(reads, lo = 0, hi = Infinity) {
+    const calls = [...this.prog.argStarts].filter(([pc, s]) => s.length && pc >= lo && pc < hi);
+    return reads.filter(r => r.pc >= lo && r.pc < hi && !calls.some(([pc, s]) => r.pc >= s[0] && r.pc < pc));
   }
   stmtStart(s, depth) { const D = this.vm.steps.depth.a; while (s > 0 && D[s] !== depth) s--; return s; }
   tracer() { const t = []; t.name = a => { const tr = this.vm.trace; this.vm.trace = null; const n = this.nameOf(a); this.vm.trace = tr; return n; }; return t; }
@@ -234,7 +251,7 @@ export class Inspector {
       if (r.ret !== undefined) out.push({ ret: r.ret, name: this.callText(r.ret), text: this.retText(r.ret) });
       else {
         const wi = this.lastWrite(r.addr, r.at !== undefined && r.at ? r.at : vm.maxTick);
-        const text = r.code === RAW ? '{…}' : this.text(r.code, r.val);
+        const text = r.code === RAW ? '{…}' : this.say(r.code, r.val);
         out.push({ write: wi, name: r.name ?? hex(r.addr), text, code: r.code, self: r.addr === self });
       }
     }
