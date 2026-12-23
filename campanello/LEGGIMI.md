@@ -7,6 +7,7 @@ Un piccolo studio che vende landing page a chi installa cose nelle case. Qui den
     npm run controlla       # il cancello: se non passa, non si pubblica
     npm run prova           # conti, motore, API
     npm run prova:pagine    # tutte le pagine in un browser vero (serve Playwright)
+                            # SITO=https://… node prove/pagine.mjs prova il sito già pubblicato
 
 ## Una cartella per cliente
 

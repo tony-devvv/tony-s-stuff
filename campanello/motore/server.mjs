@@ -4,9 +4,9 @@ const tipi = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/java
 export function avvia(porta = 0) {
   const srv = http.createServer(async (q, r) => {
     const u = decodeURIComponent(q.url.split('?')[0]);
-    if (/^\/api\/[a-z-]+$/.test(u) && fs.existsSync(path.join(RADICE, u + '.js'))) {
+    const api = u.match(/^\/api\/([a-z-]+)\/?$/)?.[1]; if (api && fs.existsSync(path.join(RADICE, 'api', api + '.js'))) {
       let b = ''; for await (const c of q) b += c;
-      const m = await import(path.join(RADICE, u + '.js')), f = m[q.method]; if (!f) { r.writeHead(405); return r.end(); }
+      const m = await import(path.join(RADICE, 'api', api + '.js')), f = m[q.method]; if (!f) { r.writeHead(405); return r.end(); }
       const x = await f(new Request('http://' + q.headers.host + q.url, { method: q.method, headers: q.headers, body: b || undefined }));
       r.writeHead(x.status, Object.fromEntries(x.headers)); return r.end(await x.text());
     }
