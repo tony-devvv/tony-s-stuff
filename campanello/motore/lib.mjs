@@ -18,6 +18,8 @@ export function progetto(slug) {
   };
 }
 export const clienti = () => fs.readdirSync(path.join(RADICE, 'clienti')).filter((d) => !d.startsWith('_') && !d.startsWith('.') && esiste(path.join(RADICE, 'clienti', d, '3-copione.json'))).sort();
+/** Solo le demo inventate vanno nella vetrina. Clienti e proposte restano fuori. */
+export const dimostrazioni = () => clienti().filter((s) => progetto(s).brief.tipo === 'demo');
 
 /* ---- colore ---- */
 const canale = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);

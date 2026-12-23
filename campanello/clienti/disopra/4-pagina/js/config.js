@@ -36,6 +36,6 @@ export const CONFIG = {
   // Avviso sulla norma: sparisce da solo dopo la data. Aggiornalo quando esce la legge di bilancio 2027.
   avvisoNorma: {
     finoAl: '2026-12-31',
-    testo: 'La manovra in discussione propone di tenere il 50% anche nel 2027, ma finché non è legge vale il 36%.',
+    testo: 'La Camera ha votato il 50% anche per il 2027. Manca il Senato: finché non è legge vale il 36%.',
   },
 };

@@ -42,6 +42,8 @@ export function esamina(slug) {
   if (/<button(?![^>]*type=)/.test(tutto)) no.push('bottone senza type');
   // Clienti veri: niente lancio senza dati legali e senza un posto dove arrivano i contatti
   if (b.tipo === 'cliente') { for (const k of ['ragioneSociale', 'privacyUrl', 'endpoint']) if (!new RegExp(`${k}:\\s*['"\`][^'"\`]+`).test(js)) no.push(`cliente vero: manca ${k} in config.js`); for (const k of ['marchio', 'copione']) if (b.approvato?.[k] !== true) no.push(`cliente vero: ${k} non ancora approvato dal cliente (1-brief.json, approvato.${k})`); }
+  // Proposte: l'azienda non sa ancora niente, quindi la bozza non raccoglie dati e dice da quando sono i prezzi
+  if (b.tipo === 'proposta') { if (/endpoint:\s*['"`][^'"`]+/.test(js)) no.push('proposta: endpoint deve restare vuoto, non si raccolgono dati per conto di altri'); if (!/^\d{4}-\d{2}-\d{2}$/.test(b.letto || '')) no.push('proposta: manca "letto", la data in cui hai letto il loro sito'); if (!(b.daConfermare || []).length) no.push('proposta: manca "daConfermare", le cose da chiedere all’azienda'); if (c.indicizza) no.push('proposta: indicizza deve essere falso'); }
   return { slug, no: [...new Set(no)], forse };
 }
 if (process.argv[1] === import.meta.filename) {

@@ -9,3 +9,5 @@ export const oggi = /^\d{4}-\d{2}-\d{2}$/.test(params.get('oggi') || '') ? new D
 /** Le statistiche si agganciano a questi eventi, e solo dopo il consenso. */
 export const evento = (nome, dati = {}) => dispatchEvent(new CustomEvent('campanello', { detail: { nome, ...dati } }));
 $$('[data-evento]').forEach((a) => a.addEventListener('click', () => evento(a.dataset.evento)));
+/** Nel file unico di motore/esporta.mjs le immagini sono già dentro la pagina. */
+export const file = (u) => globalThis.FILE?.[u] || u;

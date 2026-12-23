@@ -2,5 +2,11 @@ node_modules/
 public/
 .vercel/
 .env*
-# Recapiti e dati dei clienti veri: mai nel repository
+# Le aziende vere restano fuori: nel repository entrano solo il modello e le demo inventate
+clienti/*
+!clienti/_modello/
+!clienti/battente/
+!clienti/disopra/
+!clienti/mezzogiorno/
 clienti/*/riservato*
+consegna/

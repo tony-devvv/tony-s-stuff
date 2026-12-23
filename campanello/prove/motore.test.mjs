@@ -1,17 +1,33 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { execFileSync } from 'node:child_process';
-import { RADICE, progetto, clienti, contrasto, gettoni } from '../motore/lib.mjs'; import { esamina } from '../motore/controlla.mjs'; import { VIETATE } from '../motore/moduli/frasi.js'; import { probabilita, giudizio } from '../motore/confronto.mjs'; import { prepara, slugDi } from '../motore/coda.mjs';
+import { RADICE, progetto, dimostrazioni, contrasto, gettoni } from '../motore/lib.mjs'; import { esamina } from '../motore/controlla.mjs'; import { VIETATE } from '../motore/moduli/frasi.js'; import { probabilita, giudizio } from '../motore/confronto.mjs'; import { prepara, slugDi } from '../motore/coda.mjs';
 // Le prove costruiscono in una cartella loro: così non cambiano public/ sotto il naso di chi la sta guardando.
 const USCITA = fs.mkdtempSync(path.join(os.tmpdir(), 'campanello-')); test.after(() => fs.rmSync(USCITA, { recursive: true, force: true }));
 const nodo = (f, ...a) => execFileSync(process.execPath, [path.join(RADICE, 'motore', f), ...a], { env: { ...process.env, USCITA }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const T = 'zz-prova-motore', dirT = path.join(RADICE, 'clienti', T), pulisci = () => fs.rmSync(dirT, { recursive: true, force: true });
 
-test('le pagine pubblicate passano tutti i controlli', () => { for (const s of ['campanello', ...clienti()]) assert.deepEqual(esamina(s).no, [], s); });
+test('le pagine pubblicate passano tutti i controlli', () => { for (const s of ['campanello', ...dimostrazioni()]) assert.deepEqual(esamina(s).no, [], s); });
 test('contrasto: valori noti', () => { assert.equal(contrasto('#000000', '#FFFFFF').toFixed(0), '21'); assert.ok(contrasto('#777777', '#FFFFFF') < 4.5); });
 test('ogni colore del marchio diventa una variabile', () => { const m = progetto('battente').marchio, t = gettoni(m); for (const c of m.colori) assert.ok(t.includes(`--${c.id}:${c.hex}`)); });
-test('l’ordine della pagina è quello del copione', () => { nodo('costruisci.mjs'); for (const s of clienti()) { const h = fs.readFileSync(path.join(USCITA, 'demo', s, 'index.html'), 'utf8'), p = progetto(s); let da = -1; for (const x of p.copione.sezioni) { const i = h.indexOf(fs.readFileSync(path.join(p.pagina, 'sezioni', x.file + '.html'), 'utf8').trim()); assert.ok(i > da, `${s}: ${x.file}`); da = i; } } });
-test('le demo restano fuori dai motori di ricerca e hanno le linee guida', () => { for (const s of clienti()) { assert.match(fs.readFileSync(path.join(USCITA, 'demo', s, 'index.html'), 'utf8'), /name="robots" content="noindex"/); assert.ok(fs.existsSync(path.join(USCITA, 'demo', s, 'marchio/index.html'))); } });
+test('l’ordine della pagina è quello del copione', () => { nodo('costruisci.mjs'); for (const s of dimostrazioni()) { const h = fs.readFileSync(path.join(USCITA, 'demo', s, 'index.html'), 'utf8'), p = progetto(s); let da = -1; for (const x of p.copione.sezioni) { const i = h.indexOf(fs.readFileSync(path.join(p.pagina, 'sezioni', x.file + '.html'), 'utf8').trim()); assert.ok(i > da, `${s}: ${x.file}`); da = i; } } });
+test('le demo restano fuori dai motori di ricerca e hanno le linee guida', () => { for (const s of dimostrazioni()) { assert.match(fs.readFileSync(path.join(USCITA, 'demo', s, 'index.html'), 'utf8'), /name="robots" content="noindex"/); assert.ok(fs.existsSync(path.join(USCITA, 'demo', s, 'marchio/index.html'))); } });
 test('una cartella nuova è bloccata finché non è completa', (t) => { t.after(pulisci); pulisci(); nodo('nuovo.mjs', T, 'Prova', 'Tende'); const r = esamina(T); assert.ok(r.no.some((x) => /non ancora approvato/.test(x))); assert.ok(r.no.some((x) => /privacyUrl/.test(x))); assert.throws(() => nodo('nuovo.mjs', T, 'Prova')); });
 test('un cliente vero non finisce nella vetrina dell’agenzia', (t) => { t.after(pulisci); pulisci(); nodo('nuovo.mjs', T, 'Prova', 'Tende'); nodo('costruisci.mjs'); assert.ok(!fs.existsSync(path.join(USCITA, 'demo', T))); });
+test('una proposta non si pubblica e non raccoglie dati', (t) => {
+  t.after(pulisci); pulisci(); fs.cpSync(path.join(RADICE, 'clienti/battente'), dirT, { recursive: true });
+  const f = path.join(dirT, '1-brief.json'), b = JSON.parse(fs.readFileSync(f, 'utf8')); fs.writeFileSync(f, JSON.stringify({ ...b, tipo: 'proposta', azienda: 'Prova' }));
+  assert.ok(esamina(T).no.some((x) => /letto/.test(x))); fs.writeFileSync(f, JSON.stringify({ ...b, tipo: 'proposta', azienda: 'Prova', letto: '2026-12-23', daConfermare: ['x'] })); assert.deepEqual(esamina(T).no, []);
+  const cfg = path.join(dirT, '4-pagina/js/config.js'); fs.writeFileSync(cfg, fs.readFileSync(cfg, 'utf8').replace("endpoint: ''", "endpoint: 'https://x.test'")); assert.ok(esamina(T).no.some((x) => /endpoint/.test(x)));
+  const costruisci = (env) => execFileSync(process.execPath, [path.join(RADICE, 'motore/costruisci.mjs')], { env: { ...process.env, USCITA, CLIENTE: T, ...env }, stdio: 'pipe' });
+  assert.throws(() => costruisci({ VERCEL: '1' }), /non si pubblica/); costruisci({}); assert.match(fs.readFileSync(path.join(USCITA, 'index.html'), 'utf8'), /Non è il loro sito/);
+  nodo('costruisci.mjs'); assert.ok(!fs.existsSync(path.join(USCITA, 'demo', T)));
+});
+test('un file solo: niente resta fuori, e le immagini chiamate dal codice viaggiano dentro', async (t) => {
+  t.after(pulisci); execFileSync(process.execPath, [path.join(RADICE, 'motore/costruisci.mjs')], { env: { ...process.env, USCITA, CLIENTE: 'battente' }, stdio: 'pipe' });
+  const { unFile } = await import('../motore/esporta.mjs'), html = fs.readFileSync(path.join(USCITA, 'index.html'), 'utf8').replace(/<link[^>]+googleapis[^>]+>/g, ''), uno = await unFile(html, USCITA);
+  assert.doesNotMatch(uno, /(src|href)="(img|js|css|m)\//); assert.match(uno, /globalThis\.FILE=\{"img\/finestra-\d+\.webp":"data:image\/webp/); assert.doesNotMatch(uno, /<script type="module"/);
+});
+test('clic necessari: gli stessi delle tabelle statistiche', async () => { const { clicNecessari: c } = await import('../motore/kit.mjs'); assert.ok(Math.abs(c(.05, .1) - 870) < 6, c(.05, .1)); assert.ok(Math.abs(c(.05, .075) - 2940) < 12); });
+test('le aziende vere restano fuori dal repository', () => { const git = (f) => { try { execFileSync('git', ['check-ignore', '-q', f], { cwd: RADICE }); return true; } catch { return false; } }; assert.ok(git('clienti/azienda-vera/1-brief.json')); assert.ok(git('consegna/x.html')); assert.ok(!git('clienti/battente/1-brief.json')); });
 test('frasi fatte: prende quelle vere e lascia stare le altre', () => { const presa = (s) => VIETATE.some(([re]) => re.test(s)); for (const s of ['Leader nel settore', 'soluzioni innovative', 'un servizio a 360°', 'Scopri di più', 'risultati garantiti', 'Bolletta zero', 'prezzo — subito']) assert.ok(presa(s), s); for (const s of ['Il tetto guarda solo a nord.', 'Costa 1.500 €', 'Se la vecchia rende di più, tieni la vecchia.', 'Apri, chiudi, ascolti.']) assert.ok(!presa(s), s); });
 test('confronto: chi vince, e quando non si può dire', () => {
   assert.ok(Math.abs(probabilita({ clic: 100, contatti: 5 }, { clic: 100, contatti: 5 }) - .5) < .01);

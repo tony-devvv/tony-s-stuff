@@ -14,5 +14,6 @@ fieldset{border:0;margin:0;padding:0;min-width:0} legend{padding:0}
 .solo-voce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .trappola{position:absolute;left:-9999px}
 .nastro{background:#111;color:#fff;font:400 1rem/1.5 system-ui,sans-serif;padding:20px max(20px,calc(50vw - 600px));display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+.nastro.sopra{padding-block:8px;justify-content:center;text-align:center} .pagina{position:relative}
 .nastro p{margin:0;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center} .nastro a{color:#fff;padding:10px 0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

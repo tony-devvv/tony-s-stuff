@@ -59,8 +59,16 @@ Poi guarda gli screenshot a 390 e 1440 pixel. Il controllo ferma le frasi fatte,
 
 - Un cliente vero ha il suo progetto Vercel sullo stesso repository, con `CLIENTE=<slug>` fra le variabili e il suo dominio. Non compare mai fra le demo dell'agenzia.
 - Prima servono ragione sociale, privacy, endpoint e le due approvazioni: `controlla` blocca la pubblicazione se mancano.
-- Una pagina con il nome di un'azienda che non l'ha chiesta non va online in chiaro: solo in privato, e solo per mostrarla a loro.
+- Una pagina con il nome di un'azienda che non l'ha chiesta non va online: vedi «Proposta» qui sotto.
 - Chiedi all'utente prima di creare progetti, comprare domini o scrivere a un cliente.
+
+## Proposta: la bozza per un'azienda che non l'ha chiesta
+
+- `tipo: "proposta"`, `letto` (la data in cui hai letto il sito), `osservato`, `daConfermare`, `varianti`, `telefonata`. La cartella non entra in git: verificalo con `git check-ignore`.
+- Una pagina del sito alla volta, con una pausa. Prezzi, tempi e recensioni si riprendono **parola per parola**: rileggi ogni frase della bozza e cerca da dove viene. Quella che non trovi, toglila o mettila in `daConfermare`.
+- Marchio: parti dal loro. Il nome si scrive a caratteri, il logo non si copia.
+- Se fanno annunci diversi (scala dritta, scala curva), titolo, cifra **e immagine** cambiano con l'annuncio.
+- Poi `npm run esporta`, `npm run kit`, `npm run video`. Consegna i file all'utente: non pubblicarli e non scrivere tu all'azienda.
 
 ## 7. Confronto
 

@@ -2,7 +2,9 @@
   "name": "campanello",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "nuovo": "node motore/nuovo.mjs",
     "controlla": "node motore/controlla.mjs",
@@ -12,9 +14,17 @@
     "prova": "node --test prove/*.test.mjs clienti/*/prove/*.test.js",
     "prova:pagine": "node motore/costruisci.mjs && node prove/pagine.mjs && node clienti/disopra/prove/ui.mjs",
     "foto": "node motore/costruisci.mjs && node motore/foto.mjs",
+    "esporta": "node motore/esporta.mjs",
+    "video": "node motore/video.mjs",
+    "kit": "node motore/kit.mjs",
     "coda": "node motore/coda.mjs",
     "confronto": "node motore/confronto.mjs"
   },
-  "dependencies": { "@vercel/blob": "^2.0.0" },
-  "devDependencies": { "axe-core": "^4.10.0" }
+  "dependencies": {
+    "@vercel/blob": "^2.0.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "esbuild": "^0.28.2"
+  }
 }

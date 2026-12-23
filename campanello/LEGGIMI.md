@@ -23,6 +23,8 @@ Un piccolo studio che vende landing page a chi installa cose nelle case. Qui den
 - **Cambiare un prezzo**: `4-pagina/js/config.js`.
 - **Cliente nuovo**: `npm run nuovo -- rossi-infissi "Rossi Infissi" "Finestre"`.
 
+Nel repository entrano solo le demo inventate. Le cartelle delle aziende vere e `consegna/` restano fuori da git (`.gitignore`): conserva lo zip che `npm run esporta` prepara.
+
 L'agenzia segue le stesse regole: `marchio/` (1, 2, 3) e `sito/`.
 
 ## Che cosa ferma il controllo
@@ -36,14 +38,23 @@ Frasi fatte (`motore/moduli/frasi.js`), numeri senza fonte nel brief, contrasti 
 3. La skill `nuova-landing` (in `.claude/skills/`) fa il resto: brief, linee guida, si ferma per l'approvazione, copione, pagina, controlli.
 4. Ogni cliente vero ha il suo progetto Vercel sullo stesso repository, con la variabile `CLIENTE=<slug>` e il suo dominio.
 
+## Proporre una pagina a chi non l'ha chiesta
+
+In `1-brief.json` si scrive `"tipo": "proposta"`. La pagina porta in cima la scritta «Bozza, non è il loro sito», non raccoglie dati e su Vercel la costruzione si ferma: si consegna a mano.
+
+    npm run esporta -- <slug>   # un solo file HTML, le linee guida e lo zip della cartella
+    npm run kit -- <slug>       # traccia della telefonata (per te) e prova di 30 giorni (per loro), in PDF
+    npm run video -- <slug>     # un giro della pagina sul telefono, mp4 per WhatsApp
+
+La prova di 30 giorni è gratuita. Se l'azienda dice sì, `tipo` diventa `"cliente"` e valgono tutti i controlli.
+
 ## Prima di vendere
 
-1. Partita IVA, poi `ragioneSociale` e `privacyUrl` in `sito/js/config.js`, e `anteprima: false`.
+1. Partita IVA: il canone mensile è un'attività continuativa. Finché non c'è, solo prove gratuite. Poi `ragioneSociale` e `privacyUrl` in `sito/js/config.js`, e `anteprima: false`.
 2. Su Vercel: piano Pro (l'Hobby è solo per uso personale), un archivio Blob privato, `RICHIESTE_ATTIVE=1`. `AVVISO_URL` è facoltativo: riceve «hanno suonato», senza dati personali.
-3. Repository privato: i brief dei clienti non vanno in un repository pubblico.
+3. Repository privato, ma **dopo** Vercel Pro: con il piano Hobby un repository privato si pubblica solo se il commit è del proprietario del team. Fino ad allora le aziende vere restano fuori da git.
 4. Verifica del nome Campanello come marchio, poi il dominio. Per farsi trovare: `"indicizza": true` in `marchio/3-copione.json`.
-5. I prezzi in `sito/sezioni/prezzo.html` sono una proposta.
-6. I caratteri arrivano da Google Fonts: per non passare a Google l'indirizzo dei visitatori vanno scaricati e serviti dal sito.
+5. I caratteri arrivano da Google Fonts: per non passare a Google l'indirizzo dei visitatori vanno scaricati e serviti dal sito.
 
 ## Scene 3D
 

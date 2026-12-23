@@ -12,5 +12,5 @@ export const CONFIG = {
   telaio: { pvc: 1, alluminio: 1.3 },
   vetri: { singolo: 25, doppio: 31, acustico: 40 }, // decibel tipici di laboratorio
   detrazioni: [{ dal: 2025, al: 2026, casa: 0.5, altro: 0.36 }, { dal: 2027, al: 2027, casa: 0.36, altro: 0.3 }, { dal: 2028, al: 2033, casa: 0.3, altro: 0.3 }],
-  avvisoNorma: { finoAl: '2026-12-31', testo: 'La manovra in discussione propone di tenere il 50% anche nel 2027. Finché non è legge vale il 36%.' },
+  avvisoNorma: { finoAl: '2026-12-31', testo: 'La Camera ha votato il 50% anche per il 2027. Manca il Senato: finché non è legge vale il 36%.' },
 };

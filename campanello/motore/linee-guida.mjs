@@ -3,7 +3,8 @@ import { contrasto, hex, esc, gettoni } from './lib.mjs';
 const n1 = (v) => (Math.floor(v * 10) / 10).toLocaleString('it-IT');
 export function lineeGuida(p, testa) {
   const m = p.marchio, c = p.copione, [scuro, fondo] = [m.colori[0].id, m.fondo || m.colori[1].id];
-  const suScuro = (h) => (contrasto(h, '#FFFFFF') > contrasto(h, m.colori[0].hex) ? '#FFFFFF' : m.colori[0].hex);
+  // Bianco o il colore dei testi, quello che si legge meglio. Se non basta nessuno dei due, nero pieno.
+  const suScuro = (h) => { const k = contrasto(h, '#FFFFFF') > contrasto(h, m.colori[0].hex) ? '#FFFFFF' : m.colori[0].hex; return contrasto(h, k) >= 4.5 ? k : '#000000'; };
   const lista = (a) => `<ul>${a.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`;
   const stili = ['../m/comune.css']; stili.radice = '../';
   const inverso = m.colori.map((k) => k.id).filter((id) => id !== scuro && id !== 'bianco' && contrasto(hex(m, id), hex(m, scuro)) >= 4.5)[m.logo.inverso ?? 1];
