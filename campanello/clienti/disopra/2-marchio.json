@@ -1,0 +1,187 @@
+{
+  "nome": "Disopra",
+  "settore": "Montascale a poltroncina",
+  "demo": true,
+  "fondo": "intonaco",
+  "idea": "«Di sopra» è il posto dove si vuole tornare: la camera, il bagno, le foto. Nel logo la parola sale di un gradino.",
+  "posizione": {
+    "per": "Una figlia o un figlio tra i 45 e i 65 anni, dal telefono, di sera, spesso dopo una caduta in famiglia. È un’ipotesi da verificare con i primi contatti.",
+    "promessa": "Il prezzo prima del telefono: una fascia onesta, con la detrazione calcolata sul caso di chi legge.",
+    "prova": "Un calcolatore che non chiede recapiti e che dice di no quando la scala è troppo stretta."
+  },
+  "contro": [
+    [
+      "Chiedono «quanto costa?» e rispondono con un modulo",
+      "Il titolo dà la cifra, il calcolatore dà la fascia"
+    ],
+    [
+      "«-50%» senza condizioni",
+      "La quota per anno di pagamento e per chi paga"
+    ],
+    [
+      "Scale beige, poltrona panna, testo blu, bottone giallo",
+      "Zoccolo verde a smalto, graniglia, una poltrona rosa"
+    ]
+  ],
+  "logo": {
+    "html": "<span class=\"lsali\">di<span>sopra</span></span>",
+    "icona": "icona.svg",
+    "inverso": 1,
+    "regole": [
+      "«sopra» sale di un quinto dell’altezza del carattere, sempre.",
+      "Un solo colore: verde smalto su chiaro, confetto su verde.",
+      "Sotto i 70 pixel di larghezza si usa l’icona."
+    ]
+  },
+  "cssLogo": ".lsali{display:inline-flex;align-items:flex-end;letter-spacing:-.03em}.lsali span{transform:translateY(-.2em)}",
+  "colori": [
+    {
+      "id": "inchiostro",
+      "nome": "Inchiostro",
+      "hex": "#12332A",
+      "uso": "Testi"
+    },
+    {
+      "id": "intonaco",
+      "nome": "Intonaco",
+      "hex": "#EBF2EA",
+      "uso": "Fondi di lettura"
+    },
+    {
+      "id": "confetto",
+      "nome": "Confetto",
+      "hex": "#FFC9D3",
+      "uso": "Fondi dove si agisce"
+    },
+    {
+      "id": "smalto",
+      "nome": "Smalto",
+      "hex": "#14573F",
+      "uso": "Bottoni, logo, fondi"
+    },
+    {
+      "id": "smalto-chiaro",
+      "nome": "Smalto chiaro",
+      "hex": "#1F7A5C",
+      "uso": "Disegni"
+    },
+    {
+      "id": "poltrona",
+      "nome": "Poltrona",
+      "hex": "#F2779F",
+      "uso": "Solo il prodotto"
+    },
+    {
+      "id": "sole",
+      "nome": "Sole",
+      "hex": "#F4C64E",
+      "uso": "Attenzione"
+    },
+    {
+      "id": "bianco",
+      "nome": "Bianco",
+      "hex": "#FFFFFF",
+      "uso": "Schede e campi"
+    },
+    {
+      "id": "grigio",
+      "nome": "Muschio",
+      "hex": "#48635A",
+      "uso": "Note"
+    },
+    {
+      "id": "linea",
+      "nome": "Linea",
+      "hex": "#B9CCC1",
+      "uso": "Bordi"
+    },
+    {
+      "id": "rosso",
+      "nome": "Errore",
+      "hex": "#9C1F3F",
+      "uso": "Solo errori del modulo"
+    }
+  ],
+  "coppie": [
+    [
+      "inchiostro",
+      "confetto",
+      "Testo"
+    ],
+    [
+      "inchiostro",
+      "intonaco",
+      "Testo"
+    ],
+    [
+      "bianco",
+      "smalto",
+      "Bottoni e testo su verde"
+    ],
+    [
+      "grigio",
+      "intonaco",
+      "Note"
+    ],
+    [
+      "grigio",
+      "bianco",
+      "Note nelle schede"
+    ],
+    [
+      "rosso",
+      "bianco",
+      "Errori"
+    ]
+  ],
+  "vietate": [
+    [
+      "bianco",
+      "poltrona",
+      "Non si legge: il rosa carico è solo per il prodotto"
+    ]
+  ],
+  "caratteri": {
+    "google": "family=Wix+Madefor+Text:wght@400;600;700&family=Gabarito:wght@600;700",
+    "titoli": {
+      "famiglia": "Gabarito",
+      "css": "\"Gabarito\",\"Trebuchet MS\",sans-serif",
+      "peso": 700,
+      "perche": "Tondo e solido come l’imbottitura della poltrona, con numeri che si leggono da lontano."
+    },
+    "testo": {
+      "famiglia": "Wix Madefor Text",
+      "css": "\"Wix Madefor Text\",Verdana,sans-serif",
+      "peso": 400,
+      "perche": "Mai sotto i 16 pixel, niente maiuscole intere: chi legge può avere ottant’anni."
+    },
+    "saggio": "Da 3.000 euro"
+  },
+  "forma": {
+    "raggio": "14px",
+    "nota": "Angoli tondi da 14 pixel, come i braccioli. Schede bianche senza ombra."
+  },
+  "immagini": {
+    "src": "poltrona.webp",
+    "alt": "Poltrona montascale rosa a metà di una scala di graniglia con lo zoccolo verde",
+    "regole": [
+      "La poltrona è l’unica cosa rosa carico nell’inquadratura.",
+      "La scala sale sempre da sinistra a destra.",
+      "Niente anziani sorridenti da catalogo, niente bastoni, niente cadute."
+    ]
+  },
+  "movimento": "La poltrona sale una volta, poi la comanda chi guarda.",
+  "voce": {
+    "frase": "Come un tecnico serio seduto in cucina: dà del tu, dice le cifre, avverte quando una cosa non conviene.",
+    "si": [
+      "Da 3.000 € per una scala dritta",
+      "Con 62 cm va misurata: a volte non ci sta",
+      "Chi userà la scala"
+    ],
+    "no": [
+      "Prezzi imbattibili",
+      "Soluzioni per ogni scala",
+      "L’anziano fragile"
+    ]
+  }
+}

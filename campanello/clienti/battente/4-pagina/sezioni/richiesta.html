@@ -1,0 +1,16 @@
+<section class="richiesta" id="richiesta" aria-labelledby="t-richiesta">
+  <div class="largo due-col">
+    <div><h2 id="t-richiesta">Veniamo a misurare, e ad ascoltare</h2><p>Meglio nell’ora in cui la strada fa più rumore: diccela tu.</p><p class="riassunto" data-riassunto></p></div>
+    <div>
+      <form data-modulo novalidate>
+        <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" data-regola="nome"></div>
+        <div class="campo"><label for="recapito">Telefono o email</label><input id="recapito" name="recapito" autocomplete="tel" data-regola="recapito"></div>
+        <div class="coppia"><div class="campo"><label for="cap">CAP della casa</label><input id="cap" name="cap" inputmode="numeric" maxlength="5" autocomplete="postal-code" data-regola="cap"></div>
+        <div class="campo"><label for="ora">Quando c’è più rumore</label><select id="ora" name="ora_del_rumore"><option value="mattina">La mattina</option><option value="giorno">Tutto il giorno</option><option value="sera">La sera</option><option value="notte">Di notte</option></select></div></div>
+        <div class="campo consenso"><label><input type="checkbox" name="consenso" data-regola="consenso"><span>Potete usare questi dati per rispondermi. <a data-privacy hidden>Informativa privacy</a></span></label></div>
+        <button class="bottone" type="submit">Chiedi la misura</button>
+      </form>
+      <div class="ricevuta" data-esito tabindex="-1" hidden></div>
+    </div>
+  </div>
+</section>

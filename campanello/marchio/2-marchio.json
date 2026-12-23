@@ -1,0 +1,167 @@
+{
+  "nome": "Campanello",
+  "settore": "Landing page per chi installa cose nelle case",
+  "demo": false,
+  "idea": "Un citofono: ogni nome riempie la sua targhetta, e la pagina serve solo a far suonare.",
+  "posizione": {
+    "per": "Piccole aziende che installano montascale, fotovoltaico, finestre, caldaie, e che pagano già gli annunci.",
+    "promessa": "La pagina dove arriva chi clicca, costruita intorno alla domanda che quella persona ha in testa.",
+    "prova": "Prezzo in chiaro, controlli automatici prima della consegna, confronto di 30 giorni con la pagina vecchia."
+  },
+  "contro": [
+    [
+      "Le altre agenzie mostrano schermi lucidi e grafici che salgono",
+      "Noi mostriamo un portone, e tre pagine che si possono provare"
+    ],
+    [
+      "«Aumentiamo le tue conversioni del 300%»",
+      "Nessuna promessa di risultato: si misura il costo per contatto valido"
+    ],
+    [
+      "Prezzi «su richiesta»",
+      "Il nostro prezzo è in pagina, come chiediamo di fare ai clienti"
+    ]
+  ],
+  "logo": {
+    "html": "<span class=\"targa\"><span>campanello</span><i></i></span>",
+    "icona": "icona.svg",
+    "regole": [
+      "Il nome sta sempre nella targhetta, con il pulsante a destra.",
+      "Le lettere si allargano o si stringono finché la riga è piena. La targhetta non cambia altezza.",
+      "Sotto i 90 pixel di larghezza resta solo il pulsante."
+    ]
+  },
+  "colori": [
+    {
+      "id": "klinker",
+      "nome": "Klinker",
+      "hex": "#4B0F1F",
+      "uso": "Testi, fondi scuri"
+    },
+    {
+      "id": "calce",
+      "nome": "Calce",
+      "hex": "#F4F1F3",
+      "uso": "Fondo di lettura"
+    },
+    {
+      "id": "celeste",
+      "nome": "Celeste",
+      "hex": "#C4E0EE",
+      "uso": "Fondi dove si agisce"
+    },
+    {
+      "id": "luce",
+      "nome": "Luce",
+      "hex": "#FFE58A",
+      "uso": "Solo ciò che si preme"
+    },
+    {
+      "id": "bianco",
+      "nome": "Bianco",
+      "hex": "#FFFFFF",
+      "uso": "Schede e campi"
+    },
+    {
+      "id": "malva",
+      "nome": "Malva",
+      "hex": "#7A4A57",
+      "uso": "Testi secondari"
+    },
+    {
+      "id": "errore",
+      "nome": "Errore",
+      "hex": "#B3201A",
+      "uso": "Solo errori del modulo"
+    }
+  ],
+  "coppie": [
+    [
+      "klinker",
+      "calce",
+      "Testo"
+    ],
+    [
+      "klinker",
+      "celeste",
+      "Testo"
+    ],
+    [
+      "klinker",
+      "luce",
+      "Bottoni e targhette"
+    ],
+    [
+      "calce",
+      "klinker",
+      "Testo su scuro"
+    ],
+    [
+      "celeste",
+      "klinker",
+      "Titoli su scuro"
+    ],
+    [
+      "malva",
+      "calce",
+      "Note"
+    ],
+    [
+      "errore",
+      "bianco",
+      "Errori"
+    ]
+  ],
+  "vietate": [
+    [
+      "luce",
+      "calce",
+      "Sparisce: la luce sta su klinker o celeste"
+    ]
+  ],
+  "caratteri": {
+    "google": "family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400;600;700",
+    "titoli": {
+      "famiglia": "Anybody",
+      "css": "'Anybody',Impact,sans-serif",
+      "peso": 800,
+      "perche": "È variabile in larghezza: lo stesso nome può stare in una targhetta corta o in una lunga senza cambiare altezza."
+    },
+    "testo": {
+      "famiglia": "Hanken Grotesk",
+      "css": "'Hanken Grotesk',system-ui,sans-serif",
+      "peso": 400,
+      "perche": "Tranquillo e leggibile: il carattere forte è uno solo."
+    },
+    "saggio": "Hai pagato il clic. Adesso deve suonare.",
+    "saggioTesto": "Costruiamo la pagina dove arriva chi clicca sul tuo annuncio."
+  },
+  "forma": {
+    "raggio": "6px",
+    "nota": "Angoli da targhetta: 6 pixel ovunque. Niente ombre sfumate, niente riquadri dentro riquadri."
+  },
+  "immagini": {
+    "src": "citofono.webp",
+    "alt": "Pulsantiera in ottone su una parete di klinker bordeaux, con quattro targhette",
+    "regole": [
+      "Un portone, una pulsantiera, un pianerottolo: il punto in cui qualcuno decide se suonare.",
+      "Niente computer, niente grafici, niente strette di mano.",
+      "I lavori si mostrano aperti e funzionanti, mai dentro un telefono finto."
+    ]
+  },
+  "movimento": "Una cosa sola si accende: la targhetta su cui stai per premere.",
+  "voce": {
+    "frase": "Come un bravo artigiano al telefono: frasi corte, cifre, e un no quando serve.",
+    "si": [
+      "Costa 1.500 €",
+      "Questa pagina non è ancora stata provata con traffico vero",
+      "Se la vecchia rende di più, tieni la vecchia"
+    ],
+    "no": [
+      "Soluzioni su misura a 360°",
+      "Triplichiamo i tuoi contatti",
+      "Contattaci per un preventivo personalizzato"
+    ]
+  },
+  "cssLogo": ".targa{display:inline-flex;align-items:center;gap:.55em;border:.09em solid currentColor;border-radius:6px;padding:.38em .5em .38em .6em;font-weight:800}.targa i{width:.7em;height:.7em;border-radius:50%;background:#FFE58A;box-shadow:0 0 0 .09em #4B0F1F,0 0 0 .18em currentColor}"
+}

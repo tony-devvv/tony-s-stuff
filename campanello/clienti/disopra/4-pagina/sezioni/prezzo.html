@@ -1,0 +1,47 @@
+<section class="prezzo" id="prezzo" aria-labelledby="t-prezzo">
+  <div class="largo griglia-prezzo">
+    <div class="domande">
+      <h2 id="t-prezzo">Com’è fatta la tua scala?</h2>
+      <form id="calcolo" novalidate>
+        <fieldset>
+          <legend>Che forma ha?</legend>
+          <div class="scelte tre">
+            <label class="scelta forma"><input type="radio" name="scala" value="dritta"><img src="img/scala-dritta.webp" width="360" height="300" alt=""><span><b>Dritta</b>Una rampa sola</span></label>
+            <label class="scelta forma"><input type="radio" name="scala" value="curva"><img src="img/scala-curva.webp" width="360" height="300" alt=""><span><b>Con una curva</b>Gira o ha un pianerottolo</span></label>
+            <label class="scelta forma"><input type="radio" name="scala" value="piani"><img src="img/scala-piani.webp" width="360" height="300" alt=""><span><b>Più piani</b>Due o più livelli</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Dove si trova?</legend>
+          <div class="scelte due">
+            <label class="scelta"><input type="radio" name="luogo" value="interno"><span><b>In casa</b></span></label>
+            <label class="scelta"><input type="radio" name="luogo" value="esterno"><span><b>All’aperto</b></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Chi paga possiede la casa?</legend>
+          <p class="aiuto">Serve per la detrazione: cambia la percentuale.</p>
+          <div class="scelte">
+            <label class="scelta"><input type="radio" name="chi" value="titolare"><span><b>Sì, e ci vive chi paga o un parente stretto</b>Vale anche se la casa è tua e ci abita tua madre</span></label>
+            <label class="scelta"><input type="radio" name="chi" value="seconda"><span><b>Sì, ma è una seconda casa</b></span></label>
+            <label class="scelta"><input type="radio" name="chi" value="nontitolare"><span><b>No</b>Per esempio un figlio che convive, o chi è in affitto</span></label>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+
+    <aside class="conto" id="conto" aria-live="polite" aria-atomic="false">
+      <div class="vuoto" data-vuoto>
+        <p class="conto-titolo">Scegli la forma della scala</p>
+        <p>La cifra compare qui, senza dover lasciare un recapito.</p>
+      </div>
+      <div data-pieno hidden>
+        <p class="conto-titolo" data-nome></p>
+        <p class="cifra" data-cifra></p>
+        <p class="nota" data-nota></p>
+        <div data-detr></div>
+        <a class="bottone" href="#contatto" data-evento="conto_cta">Chiedi la cifra esatta</a>
+      </div>
+    </aside>
+  </div>
+</section>

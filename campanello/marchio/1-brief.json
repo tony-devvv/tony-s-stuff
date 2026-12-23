@@ -1,0 +1,34 @@
+{
+  "azienda": "Campanello",
+  "settore": "Landing page per chi installa cose nelle case",
+  "tipo": "agenzia",
+  "creato": "2026-12-23",
+  "zona": "Italia",
+  "domandaPrincipale": "Perché la gente clicca l’annuncio e poi non chiama?",
+  "azione": "Provare una demo, poi lasciare le risposte del brief",
+  "approvato": {
+    "marchio": true,
+    "copione": true
+  },
+  "fatti": [
+    {
+      "valori": [
+        "1.500 €",
+        "250 €"
+      ],
+      "fonte": "Listino proposto, da confermare prima di vendere"
+    },
+    {
+      "valori": [
+        "30 giorni"
+      ],
+      "fonte": "Durata del confronto fra pagina vecchia e nuova, scelta nostra"
+    },
+    {
+      "valori": [
+        "75%"
+      ],
+      "fonte": "Conteggio nostro su 27 annunci di montascale (Libreria inserzioni di Meta, 22/12/2026) e guida Agenzia delle Entrate di febbraio 2026"
+    }
+  ]
+}

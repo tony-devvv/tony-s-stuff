@@ -1,0 +1,183 @@
+{
+  "nome": "Mezzogiorno",
+  "settore": "Fotovoltaico per la casa",
+  "demo": true,
+  "idea": "Mezzogiorno: l'ora in cui il tetto produce di più e in casa non c'è nessuno. Il colore della pagina è quello dell'ora.",
+  "posizione": {
+    "per": "Chi ha una casa con il tetto, ha visto salire la bolletta e non si fida del «bolletta zero».",
+    "promessa": "Quanto toglie davvero il fotovoltaico dalla tua bolletta, contando anche le ore in cui non sei in casa.",
+    "prova": "Il conto si vede tutto: produzione, quota usata, quota venduta, anni per rientrare."
+  },
+  "contro": [
+    [
+      "Verde, foglie, famiglie sul prato",
+      "Un tetto di coppi, un'auto che va e torna dal lavoro"
+    ],
+    [
+      "«Azzera la bolletta»",
+      "«Il sole lavora a mezzogiorno. Tu sei al lavoro.»"
+    ],
+    [
+      "La batteria venduta sempre",
+      "La batteria consigliata solo quando il conto torna"
+    ]
+  ],
+  "logo": {
+    "html": "mezzogiorn<i class=\"disco\"></i>",
+    "icona": "icona.svg",
+    "regole": [
+      "L'ultima «o» è un disco pieno: il sole allo zenit.",
+      "Una riga sola, sempre minuscolo.",
+      "Come icona, il disco sopra la linea del tetto."
+    ],
+    "inverso": 0
+  },
+  "colori": [
+    {
+      "id": "ombra",
+      "nome": "Ombra",
+      "hex": "#2A1A4A",
+      "uso": "Testi, consumi"
+    },
+    {
+      "id": "sole",
+      "nome": "Sole",
+      "hex": "#FFC72C",
+      "uso": "Fondo, produzione"
+    },
+    {
+      "id": "alba",
+      "nome": "Alba",
+      "hex": "#FFC3A8",
+      "uso": "Fondo del mattino"
+    },
+    {
+      "id": "sera",
+      "nome": "Sera",
+      "hex": "#C3B1E1",
+      "uso": "Fondo della sera"
+    },
+    {
+      "id": "coppo",
+      "nome": "Coppo",
+      "hex": "#C8431F",
+      "uso": "Energia comprata, avvisi"
+    },
+    {
+      "id": "bianco",
+      "nome": "Bianco",
+      "hex": "#FFFFFF",
+      "uso": "Fondi di lettura"
+    },
+    {
+      "id": "velo",
+      "nome": "Velo",
+      "hex": "#F3EFF8",
+      "uso": "Schede"
+    },
+    {
+      "id": "grigio",
+      "nome": "Penombra",
+      "hex": "#5E5276",
+      "uso": "Note"
+    }
+  ],
+  "coppie": [
+    [
+      "ombra",
+      "sole",
+      "Testo"
+    ],
+    [
+      "ombra",
+      "alba",
+      "Testo"
+    ],
+    [
+      "ombra",
+      "sera",
+      "Testo"
+    ],
+    [
+      "ombra",
+      "bianco",
+      "Testo"
+    ],
+    [
+      "bianco",
+      "ombra",
+      "Bottoni"
+    ],
+    [
+      "sole",
+      "ombra",
+      "Titoli su scuro"
+    ],
+    [
+      "bianco",
+      "coppo",
+      "Etichette"
+    ],
+    [
+      "grigio",
+      "bianco",
+      "Note"
+    ],
+    [
+      "grigio",
+      "velo",
+      "Note"
+    ]
+  ],
+  "vietate": [
+    [
+      "sole",
+      "bianco",
+      "Il giallo sul bianco non si legge"
+    ]
+  ],
+  "caratteri": {
+    "google": "family=Dela+Gothic+One&family=Kumbh+Sans:wght@400;600;700",
+    "titoli": {
+      "famiglia": "Dela Gothic One",
+      "css": "'Dela Gothic One',Impact,sans-serif",
+      "peso": 400,
+      "perche": "Largo e pesante come un'insegna dipinta. Le cifre delle ore si leggono dall'altra parte della strada."
+    },
+    "testo": {
+      "famiglia": "Kumbh Sans",
+      "css": "'Kumbh Sans',system-ui,sans-serif",
+      "peso": 400,
+      "perche": "Geometrico e aperto, con numeri chiari nelle tabelle."
+    },
+    "saggio": "Il sole lavora a mezzogiorno"
+  },
+  "forma": {
+    "raggio": "0px",
+    "nota": "Niente angoli tondi: le ombre di mezzogiorno sono nette."
+  },
+  "immagini": {
+    "src": "ora-14.webp",
+    "alt": "Una casa con tetto di coppi e pannelli, vista dall'alto a mezzogiorno",
+    "regole": [
+      "Sempre la stessa casa, a ore diverse.",
+      "L'auto c'è solo quando c'è qualcuno in casa.",
+      "Il fondo cambia con l'ora: alba, sole, sera."
+    ]
+  },
+  "movimento": "Il visitatore sposta l'ora. Da sola la pagina non si muove.",
+  "voce": {
+    "frase": "Come il vicino ingegnere: fa i conti davanti a te e ti dice anche la parte che non ti piace.",
+    "si": [
+      "Senza batteria usi circa un terzo di quello che produci",
+      "In questo caso la batteria non si ripaga",
+      "Il resto lo vendi, a molto meno di quanto lo compri"
+    ],
+    "no": [
+      "Bolletta zero",
+      "Energia gratis per sempre",
+      "Incentivi in esaurimento"
+    ]
+  },
+  "cssLogo": ".disco{display:inline-block;width:.72em;height:.72em;border-radius:50%;background:currentColor;margin-left:.05em;transform:translateY(.07em)}"
+}

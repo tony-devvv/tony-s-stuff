@@ -1,0 +1,170 @@
+{
+  "nome": "Battente",
+  "settore": "Sostituzione finestre",
+  "demo": true,
+  "idea": "Il rumore entra nelle lettere: a finestra aperta il titolo ingrossa, a finestra chiusa torna sottile.",
+  "posizione": {
+    "per": "Chi vive su una strada trafficata e dorme male.",
+    "promessa": "Senti la differenza prima di chiedere il preventivo.",
+    "prova": "Tre vetri da ascoltare, prezzo per finestra, e i casi in cui basta cambiare le guarnizioni."
+  },
+  "contro": [
+    [
+      "Foto di salotti vuoti e luminosi",
+      "Una finestra sola, con la strada fuori"
+    ],
+    [
+      "«Risparmio energetico» come primo argomento",
+      "Il rumore: si capisce in un secondo, con le orecchie"
+    ],
+    [
+      "«Preventivo gratuito»",
+      "Conti le tue finestre e vedi la fascia"
+    ]
+  ],
+  "logo": {
+    "html": "<b style=\"font-weight:900\">b</b><b style=\"font-weight:800\">a</b><b style=\"font-weight:680\">t</b><b style=\"font-weight:570\">t</b><b style=\"font-weight:460\">e</b><b style=\"font-weight:360\">n</b><b style=\"font-weight:270\">t</b><b style=\"font-weight:200\">e</b>",
+    "icona": "icona.svg",
+    "regole": [
+      "Il peso scende da sinistra a destra: fuori c'è chiasso, dentro no.",
+      "Un colore solo, sempre in orizzontale.",
+      "Come icona, due ante: una piena e una vuota."
+    ]
+  },
+  "colori": [
+    {
+      "id": "notte",
+      "nome": "Notte",
+      "hex": "#17252C",
+      "uso": "Testi, bottoni"
+    },
+    {
+      "id": "quiete",
+      "nome": "Quiete",
+      "hex": "#E4ECEF",
+      "uso": "Fondo a finestra chiusa"
+    },
+    {
+      "id": "vetro",
+      "nome": "Vetro",
+      "hex": "#A9C6D2",
+      "uso": "Superfici, disegni"
+    },
+    {
+      "id": "rumore",
+      "nome": "Rumore",
+      "hex": "#FF5A36",
+      "uso": "Fondo a finestra aperta"
+    },
+    {
+      "id": "bianco",
+      "nome": "Bianco",
+      "hex": "#FFFFFF",
+      "uso": "Schede e campi"
+    },
+    {
+      "id": "nebbia",
+      "nome": "Nebbia",
+      "hex": "#4C626C",
+      "uso": "Note"
+    },
+    {
+      "id": "errore",
+      "nome": "Errore",
+      "hex": "#B4230A",
+      "uso": "Solo errori del modulo"
+    }
+  ],
+  "coppie": [
+    [
+      "notte",
+      "quiete",
+      "Testo"
+    ],
+    [
+      "notte",
+      "rumore",
+      "Testo"
+    ],
+    [
+      "notte",
+      "vetro",
+      "Testo"
+    ],
+    [
+      "bianco",
+      "notte",
+      "Bottoni"
+    ],
+    [
+      "quiete",
+      "notte",
+      "Testo su scuro"
+    ],
+    [
+      "nebbia",
+      "quiete",
+      "Note"
+    ],
+    [
+      "nebbia",
+      "bianco",
+      "Note"
+    ],
+    [
+      "errore",
+      "bianco",
+      "Errori"
+    ]
+  ],
+  "vietate": [
+    [
+      "bianco",
+      "rumore",
+      "Bianco su arancio: troppo debole per i testi"
+    ]
+  ],
+  "caratteri": {
+    "google": "family=Geologica:wght,SHRP@100..900,0..100",
+    "titoli": {
+      "famiglia": "Geologica",
+      "css": "'Geologica',system-ui,sans-serif",
+      "peso": 300,
+      "perche": "Ha due assi utili: il peso e lo spigolo. Sottile e morbido quando è chiuso, nero e tagliente quando è aperto."
+    },
+    "testo": {
+      "famiglia": "Geologica",
+      "css": "'Geologica',system-ui,sans-serif",
+      "peso": 350,
+      "perche": "Una famiglia sola: il contrasto lo fa il rumore."
+    },
+    "saggio": "Chiudi fuori la strada."
+  },
+  "forma": {
+    "raggio": "2px",
+    "nota": "Profili sottili e dritti come un telaio. Le schede sono vetri: un bordo, niente ombre."
+  },
+  "immagini": {
+    "src": "finestra-13.webp",
+    "alt": "Una finestra bianca aperta sulla facciata arancione del palazzo di fronte, con un autobus che passa",
+    "regole": [
+      "Si guarda sempre da dentro.",
+      "Fuori ci sono i colori forti, dentro quelli spenti.",
+      "L'arancio compare solo quando entra il rumore."
+    ]
+  },
+  "movimento": "Apri e chiudi. Suono, colore e peso delle lettere si muovono insieme.",
+  "voce": {
+    "frase": "Parla piano. Poche parole, nessun punto esclamativo.",
+    "si": [
+      "Senti",
+      "Se il telaio è buono, basta il vetro",
+      "I decibel di laboratorio, in casa, sono sempre un po' meno"
+    ],
+    "no": [
+      "Silenzio assoluto garantito",
+      "Finestre di ultima generazione",
+      "Richiedi subito il tuo sconto!"
+    ]
+  }
+}

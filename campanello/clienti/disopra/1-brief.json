@@ -1,0 +1,38 @@
+{
+  "azienda": "Disopra",
+  "settore": "Montascale a poltroncina",
+  "tipo": "demo",
+  "creato": "2026-12-22",
+  "zona": "Italia",
+  "domandaPrincipale": "Quanto costa un montascale?",
+  "azione": "Usare il calcolatore, poi lasciare il recapito",
+  "approvato": {
+    "marchio": true,
+    "copione": true
+  },
+  "fatti": [
+    {
+      "valori": [
+        "3.000 €",
+        "7.000 €",
+        "9.500 €",
+        "5.000 €"
+      ],
+      "fonte": "Prezzi pubblicati nel 2026 da Garaventa Lift e Italia Montascale"
+    },
+    {
+      "valori": [
+        "75%"
+      ],
+      "fonte": "Agenzia delle Entrate, guida di febbraio 2026: bonus barriere solo per spese entro il 31/12/2025"
+    },
+    {
+      "valori": [
+        "35 cm",
+        "65 cm",
+        "85 cm"
+      ],
+      "fonte": "Ingombri indicativi da schede di rivenditori (Otolift, Mobility Care)"
+    }
+  ]
+}

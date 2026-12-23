@@ -1,0 +1,24 @@
+<section class="conto" id="conto" aria-labelledby="t-conto">
+  <div class="largo griglia">
+    <form id="calcolo" novalidate>
+      <h2 id="t-conto">Quanto paghi di luce al mese?</h2>
+      <div class="riga-cursore"><input type="range" id="bolletta" name="bolletta" min="40" max="300" step="5" value="120" aria-label="Bolletta media al mese in euro"><output for="bolletta" data-bolletta>120 €</output></div>
+      <fieldset><legend>Dove si trova la casa?</legend><div class="scelte">
+        <label><input type="radio" name="zona" value="nord"><span>Nord</span></label><label><input type="radio" name="zona" value="centro" checked><span>Centro</span></label><label><input type="radio" name="zona" value="sud"><span>Sud e isole</span></label></div></fieldset>
+      <fieldset><legend>Di giorno c’è qualcuno in casa?</legend><div class="scelte">
+        <label><input type="radio" name="casa" value="nessuno" checked><span>Quasi mai</span></label><label><input type="radio" name="casa" value="qualcuno"><span>Mezza giornata</span></label><label><input type="radio" name="casa" value="spesso"><span>Quasi sempre</span></label></div></fieldset>
+      <fieldset><legend>Con la batteria?</legend><div class="scelte">
+        <label><input type="radio" name="batteria" value="no" checked><span>Senza</span></label><label><input type="radio" name="batteria" value="si"><span>Con</span></label></div></fieldset>
+    </form>
+    <div class="esito" aria-live="polite">
+      <p class="titoletto">Ti toglie circa</p>
+      <p class="cifra" data-risparmio></p>
+      <p class="quanto" data-quanto></p>
+      <div class="barra-uso" data-barra-uso role="img"><span class="usata"></span><span class="venduta"></span></div>
+      <p class="legenda"><span class="k usata"></span><span data-usata></span><span class="k venduta"></span><span data-venduta></span></p>
+      <dl data-righe></dl>
+      <a class="bottone" href="#richiesta" data-evento="conto_cta">Fai guardare il tetto</a>
+    </div>
+    <details class="ipotesi"><summary>Come abbiamo fatto il conto</summary><ul data-ipotesi></ul></details>
+  </div>
+</section>

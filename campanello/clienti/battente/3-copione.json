@@ -1,0 +1,57 @@
+{
+  "titolo": "Finestre contro il rumore della strada: senti la differenza",
+  "descrizione": "Ascolta quanto rumore toglie ogni vetro, conta le tue finestre e vedi la fascia di prezzo. E scopri quando basta cambiare le guarnizioni.",
+  "obiettivo": "Una sola azione: contare le proprie finestre, poi chiedere la misura.",
+  "azione": "#conto",
+  "saltoTesto": "Vai al prezzo",
+  "sezioni": [
+    {
+      "file": "hero",
+      "nome": "Prima schermata",
+      "domanda": "Si sente davvero la differenza?",
+      "compito": "Farla sentire: apri e chiudi la finestra con l’audio."
+    },
+    {
+      "file": "vetri",
+      "nome": "Tre vetri",
+      "domanda": "Quale vetro mi serve?",
+      "compito": "Confrontare tre vetri con le orecchie, dichiarando che è una simulazione."
+    },
+    {
+      "file": "basta-meno",
+      "nome": "Quando basta meno",
+      "domanda": "Devo cambiarle per forza?",
+      "compito": "Mandare via chi può spendere meno: è il motivo per credere al resto."
+    },
+    {
+      "file": "conto",
+      "nome": "Conta le finestre",
+      "domanda": "Quanto spendo?",
+      "compito": "Dare una fascia per tutta la casa senza chiedere recapiti."
+    },
+    {
+      "file": "detrazione",
+      "nome": "Detrazione",
+      "domanda": "Quanto recupero?",
+      "compito": "Dire le quote per anno e per casa."
+    },
+    {
+      "file": "giorno",
+      "nome": "Il giorno del montaggio",
+      "domanda": "Quanto disturbo?",
+      "compito": "Raccontare che cosa succede in casa, stanza per stanza."
+    },
+    {
+      "file": "richiesta",
+      "nome": "Richiesta",
+      "domanda": "Chi viene a misurare?",
+      "compito": "Prendere nome, recapito e CAP con il conto allegato."
+    },
+    {
+      "file": "domande",
+      "nome": "Domande",
+      "domanda": "E se…?",
+      "compito": "Rispondere ai dubbi che restano."
+    }
+  ]
+}

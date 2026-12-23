@@ -1,0 +1,60 @@
+{
+  "titolo": "Quanto toglie davvero il fotovoltaico dalla bolletta",
+  "descrizione": "Il sole lavora a mezzogiorno, tu sei al lavoro. Fai il conto sulla tua bolletta contando anche le ore in cui in casa non c’è nessuno.",
+  "obiettivo": "Una sola azione: fare il conto sulla propria bolletta, poi chiedere di guardare il tetto.",
+  "azione": "#conto",
+  "saltoTesto": "Vai al conto",
+  "citazioni": [
+    "bolletta zero"
+  ],
+  "sezioni": [
+    {
+      "file": "hero",
+      "nome": "Prima schermata",
+      "domanda": "Mi azzera la bolletta?",
+      "compito": "Dire di no, far vedere perché spostando l’ora, e portare al conto."
+    },
+    {
+      "file": "conto",
+      "nome": "Il conto",
+      "domanda": "E a me quanto toglie?",
+      "compito": "Risparmio annuo e anni per rientrare, senza chiedere recapiti."
+    },
+    {
+      "file": "giornata",
+      "nome": "La batteria",
+      "domanda": "Mi serve la batteria?",
+      "compito": "Mostrare la giornata ora per ora e dare un verdetto, anche negativo."
+    },
+    {
+      "file": "detrazione",
+      "nome": "Detrazione e vendita",
+      "domanda": "Che aiuti ci sono?",
+      "compito": "Dire le quote vere per anno e che cosa non esiste più."
+    },
+    {
+      "file": "quando-no",
+      "nome": "Quando no",
+      "domanda": "Va bene per casa mia?",
+      "compito": "Scartare i casi in cui non conviene, prima del sopralluogo."
+    },
+    {
+      "file": "passi",
+      "nome": "Come si fa",
+      "domanda": "Quanto mi tocca seguire?",
+      "compito": "Dire chi fa che cosa, pratiche comprese."
+    },
+    {
+      "file": "richiesta",
+      "nome": "Richiesta",
+      "domanda": "Chi guarda il mio tetto?",
+      "compito": "Prendere nome, recapito e CAP, con il conto già allegato."
+    },
+    {
+      "file": "domande",
+      "nome": "Domande",
+      "domanda": "E se…?",
+      "compito": "Rispondere ai dubbi che restano."
+    }
+  ]
+}

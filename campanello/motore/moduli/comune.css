@@ -1,0 +1,18 @@
+/* Quello che nessun visitatore nota e che ogni pagina deve avere. L'aspetto sta nel foglio del cliente. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;overflow-x:clip}
+img,video,svg,canvas{display:block;max-width:100%} img{height:auto}
+h1,h2,h3{text-wrap:balance;margin:0} p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.18em}
+button,input,select,textarea{font:inherit;color:inherit}
+button,summary,label{touch-action:manipulation}
+fieldset{border:0;margin:0;padding:0;min-width:0} legend{padding:0}
+[hidden]{display:none!important}
+.salta{position:absolute;left:16px;top:-80px;z-index:20;background:#fff;color:#000;padding:12px 18px}
+.salta:focus{top:12px}
+.solo-voce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.trappola{position:absolute;left:-9999px}
+.nastro{background:#111;color:#fff;font:400 1rem/1.5 system-ui,sans-serif;padding:20px max(20px,calc(50vw - 600px));display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+.nastro p{margin:0;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center} .nastro a{color:#fff;padding:10px 0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

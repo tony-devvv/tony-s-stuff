@@ -1,0 +1,50 @@
+{
+  "nome": "",
+  "settore": "",
+  "demo": false,
+  "idea": "",
+  "posizione": {
+    "per": "",
+    "promessa": "",
+    "prova": ""
+  },
+  "contro": [],
+  "logo": {
+    "html": "",
+    "icona": "icona.svg",
+    "regole": []
+  },
+  "colori": [],
+  "coppie": [],
+  "vietate": [],
+  "caratteri": {
+    "google": "",
+    "titoli": {
+      "famiglia": "",
+      "css": "",
+      "peso": 700,
+      "perche": ""
+    },
+    "testo": {
+      "famiglia": "",
+      "css": "",
+      "peso": 400,
+      "perche": ""
+    }
+  },
+  "forma": {
+    "raggio": "0px",
+    "nota": ""
+  },
+  "immagini": {
+    "src": "",
+    "alt": "",
+    "regole": []
+  },
+  "movimento": "",
+  "voce": {
+    "frase": "",
+    "si": [],
+    "no": []
+  }
+}

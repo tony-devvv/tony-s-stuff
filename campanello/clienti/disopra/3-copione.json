@@ -1,0 +1,57 @@
+{
+  "titolo": "Quanto costa un montascale? Da 3.000 euro",
+  "descrizione": "Montascale a poltroncina: da 3.000 € per una scala dritta, da 7.000 € se la scala gira. Tre domande e vedi la fascia di prezzo, senza lasciare il telefono.",
+  "obiettivo": "Una sola azione: calcolare il prezzo della propria scala, poi chiedere la cifra esatta.",
+  "azione": "#prezzo",
+  "saltoTesto": "Vai al prezzo",
+  "sezioni": [
+    {
+      "file": "hero",
+      "nome": "Prima schermata",
+      "domanda": "Quanto costa?",
+      "compito": "Dare la cifra nel titolo e portare al calcolatore."
+    },
+    {
+      "file": "prezzo",
+      "nome": "Calcolatore",
+      "domanda": "E la mia scala?",
+      "compito": "Dare una fascia e la detrazione senza chiedere recapiti."
+    },
+    {
+      "file": "cosa-pesa",
+      "nome": "Che cosa pesa",
+      "domanda": "Perché così tanta differenza?",
+      "compito": "Spiegare le quattro voci, così il preventivo si può leggere."
+    },
+    {
+      "file": "misura",
+      "nome": "Misura",
+      "domanda": "Ci passa ancora la gente?",
+      "compito": "Togliere il dubbio tecnico, anche con un no."
+    },
+    {
+      "file": "detrazione",
+      "nome": "Detrazione",
+      "domanda": "Quanto recupero?",
+      "compito": "Dire le regole vere e quali bonus non ci sono più."
+    },
+    {
+      "file": "passi",
+      "nome": "Come si fa",
+      "domanda": "E poi che succede?",
+      "compito": "Mostrare i passi fino al montaggio."
+    },
+    {
+      "file": "richiesta",
+      "nome": "Richiesta",
+      "domanda": "Come ho la cifra esatta?",
+      "compito": "Prendere nome, telefono e CAP, niente altro."
+    },
+    {
+      "file": "domande",
+      "nome": "Domande",
+      "domanda": "E se…?",
+      "compito": "Rispondere ai cinque dubbi che bloccano."
+    }
+  ]
+}

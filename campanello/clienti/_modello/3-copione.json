@@ -1,0 +1,59 @@
+{
+  "titolo": "",
+  "descrizione": "",
+  "obiettivo": "Una sola azione: ",
+  "azione": "#conto",
+  "saltoTesto": "Vai al conto",
+  "indicizza": false,
+  "citazioni": [],
+  "sezioni": [
+    {
+      "file": "hero",
+      "nome": "Prima schermata",
+      "domanda": "La domanda principale del brief",
+      "compito": "Rispondere nel titolo e portare all’azione."
+    },
+    {
+      "file": "conto",
+      "nome": "Il conto",
+      "domanda": "E nel mio caso?",
+      "compito": "Dare una cifra o un verdetto senza chiedere recapiti."
+    },
+    {
+      "file": "cosa-pesa",
+      "nome": "Che cosa cambia il prezzo",
+      "domanda": "Perché costa così?",
+      "compito": "Rendere leggibile il preventivo."
+    },
+    {
+      "file": "quando-no",
+      "nome": "Quando no",
+      "domanda": "Va bene per me?",
+      "compito": "Scartare chi non è adatto: è il motivo per credere al resto."
+    },
+    {
+      "file": "aiuti",
+      "nome": "Detrazioni e scadenze",
+      "domanda": "Quanto recupero?",
+      "compito": "Quote per anno, con la fonte."
+    },
+    {
+      "file": "passi",
+      "nome": "Come si fa",
+      "domanda": "E poi che succede?",
+      "compito": "Chi fa che cosa, fino alla fine del lavoro."
+    },
+    {
+      "file": "richiesta",
+      "nome": "Richiesta",
+      "domanda": "Come ho la cifra esatta?",
+      "compito": "Il minimo di campi, con il conto allegato."
+    },
+    {
+      "file": "domande",
+      "nome": "Domande",
+      "domanda": "E se…?",
+      "compito": "I dubbi che bloccano, compresi quelli scomodi."
+    }
+  ]
+}

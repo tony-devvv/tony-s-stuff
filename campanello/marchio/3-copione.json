@@ -1,0 +1,63 @@
+{
+  "titolo": "Campanello. Landing page per chi installa cose nelle case",
+  "descrizione": "Costruiamo la pagina dove arriva chi clicca sul tuo annuncio: montascale, fotovoltaico, finestre. Tre demo da provare, prezzo in chiaro, nessuna promessa di risultato.",
+  "obiettivo": "Una sola azione: suonare, cioè lasciare le risposte del brief.",
+  "azione": "#richiesta",
+  "saltoTesto": "Vai alla richiesta",
+  "indicizza": false,
+  "citazioni_nota": "Frasi citate apposta per mostrarle: il controllo le salta",
+  "citazioni": [
+    "Leader nel settore",
+    "Più della metà offre un preventivo gratuito"
+  ],
+  "sezioni": [
+    {
+      "file": "hero",
+      "nome": "Prima schermata",
+      "domanda": "Che cosa fate, e per chi?",
+      "compito": "Dirlo in una riga e far suonare una targhetta."
+    },
+    {
+      "file": "annunci",
+      "nome": "Che cosa abbiamo visto",
+      "domanda": "Qual è il problema?",
+      "compito": "Mostrare i conteggi fatti sugli annunci veri."
+    },
+    {
+      "file": "demo",
+      "nome": "Tre pagine",
+      "domanda": "Come sono fatte?",
+      "compito": "Farle provare, non descriverle."
+    },
+    {
+      "file": "metodo",
+      "nome": "La cartella",
+      "domanda": "Come lavorate?",
+      "compito": "Spiegare i cinque passi e perché le linee guida vengono prima."
+    },
+    {
+      "file": "prova-testo",
+      "nome": "Prova il tuo testo",
+      "domanda": "E il mio sito?",
+      "compito": "Dare subito qualcosa di utile, gratis e senza recapito."
+    },
+    {
+      "file": "prezzo",
+      "nome": "Prezzo",
+      "domanda": "Quanto costa?",
+      "compito": "Dire la cifra, che cosa c’è dentro e che cosa no."
+    },
+    {
+      "file": "richiesta",
+      "nome": "Richiesta",
+      "domanda": "Come si comincia?",
+      "compito": "Raccogliere il brief: tre risposte bastano per partire."
+    },
+    {
+      "file": "domande",
+      "nome": "Domande",
+      "domanda": "E se…?",
+      "compito": "Rispondere ai dubbi scomodi, a partire dai risultati."
+    }
+  ]
+}

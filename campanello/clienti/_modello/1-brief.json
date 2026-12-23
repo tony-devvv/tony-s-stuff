@@ -1,0 +1,19 @@
+{
+  "azienda": "",
+  "settore": "",
+  "tipo": "cliente",
+  "creato": "",
+  "zona": "",
+  "link": "",
+  "domandaPrincipale": "La prima cosa che chiedono al telefono, con le loro parole",
+  "prezzoDichiarato": "",
+  "azione": "La sola cosa che chi arriva deve fare",
+  "differenza": "Che cosa fa questa azienda che le altre non fanno, con una prova",
+  "daNonDire": [],
+  "approvato": {
+    "marchio": false,
+    "copione": false
+  },
+  "fatti": [],
+  "ipotesi": []
+}
