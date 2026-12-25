@@ -23,10 +23,28 @@ test('una proposta non si pubblica e non raccoglie dati', (t) => {
 });
 test('un file solo: niente resta fuori, e le immagini chiamate dal codice viaggiano dentro', async (t) => {
   t.after(pulisci); execFileSync(process.execPath, [path.join(RADICE, 'motore/costruisci.mjs')], { env: { ...process.env, USCITA, CLIENTE: 'battente' }, stdio: 'pipe' });
-  const { unFile } = await import('../motore/esporta.mjs'), html = fs.readFileSync(path.join(USCITA, 'index.html'), 'utf8').replace(/<link[^>]+googleapis[^>]+>/g, ''), uno = await unFile(html, USCITA);
+  const { unFile } = await import('../motore/esporta.mjs'), html = fs.readFileSync(path.join(USCITA, 'index.html'), 'utf8'), uno = await unFile(html, USCITA);
   assert.doesNotMatch(uno, /(src|href)="(img|js|css|m)\//); assert.match(uno, /globalThis\.FILE=\{"img\/finestra-\d+\.webp":"data:image\/webp/); assert.doesNotMatch(uno, /<script type="module"/);
 });
 test('clic necessari: gli stessi delle tabelle statistiche', async () => { const { clicNecessari: c } = await import('../motore/kit.mjs'); assert.ok(Math.abs(c(.05, .1) - 870) < 6, c(.05, .1)); assert.ok(Math.abs(c(.05, .075) - 2940) < 12); });
+test('il cancello ferma terze parti, cookie, consensi già spuntati e caratteri altrui', (t) => {
+  t.after(pulisci); const con = (f, fn) => { pulisci(); fs.cpSync(path.join(RADICE, 'clienti/battente'), dirT, { recursive: true }); const x = path.join(dirT, f); fs.writeFileSync(x, fn(fs.readFileSync(x, 'utf8'))); return esamina(T).no.join('\n'); };
+  assert.equal(con('1-brief.json', (s) => s), '');
+  assert.match(con('4-pagina/sezioni/hero.html', (s) => s + '<iframe src="https://www.youtube.com/embed/x"></iframe>'), /terze parti/);
+  assert.match(con('4-pagina/js/main.js', (s) => s + "\nconst l='https://fonts.googleapis.com/css2';"), /terze parti/);
+  assert.match(con('4-pagina/js/main.js', (s) => s + '\nlocalStorage.x = 1;'), /cookie o archivio/);
+  assert.match(con('4-pagina/sezioni/conto.html', (s) => s.replace('Montaggio e IVA compresi', 'Montaggio compreso, IVA esclusa')), /IVA inclusa/);
+  assert.match(con('4-pagina/sezioni/conto.html', (s) => s.replace('Montaggio e IVA compresi', 'Montaggio compreso')), /non dice se/);
+  assert.match(con('4-pagina/sezioni/richiesta.html', (s) => s.replace('type="checkbox"', 'type="checkbox" checked')), /già spuntato/);
+  assert.match(con('2-marchio.json', (s) => s.replace('family=Geologica', 'family=Altro')), /caratteri: mancano/);
+  assert.match(con('1-brief.json', (s) => JSON.stringify({ ...JSON.parse(s), tipo: 'cliente', daConfermare: ['IVA?'] })), /ancora da confermare/);
+});
+test('non si raccolgono dati senza dire chi ne risponde', (t) => { t.after(() => delete process.env.RICHIESTE_ATTIVE); assert.deepEqual(esamina('campanello').no, []); process.env.RICHIESTE_ATTIVE = '1'; const n = esamina('campanello').no.join(); for (const k of ['titolare', 'contatto', 'rimborsi']) assert.match(n, new RegExp('manca ' + k)); });
+test('cancellare: trova la persona comunque abbia scritto il recapito, e i dati troppo vecchi', async () => {
+  const { daCancellare: d } = await import('../motore/cancella.mjs'), r = { recapito: '+39 333 123 4567', ricevuta: '2026-01-10T10:00:00Z' }, oggi = new Date('2027-01-05');
+  assert.ok(d(r, { recapito: '3331234567' })); assert.ok(!d(r, { recapito: '3331234568' })); assert.ok(!d({ recapito: '' }, { recapito: '---' })); assert.ok(d({ recapito: 'Anna@Esempio.it' }, { recapito: 'anna@esempio.it ' }));
+  assert.ok(!d(r, { mesi: 12, oggi })); assert.ok(d(r, { mesi: 12, oggi: new Date('2027-01-11') }));
+});
 test('le aziende vere restano fuori dal repository', () => { const git = (f) => { try { execFileSync('git', ['check-ignore', '-q', f], { cwd: RADICE }); return true; } catch { return false; } }; assert.ok(git('clienti/azienda-vera/1-brief.json')); assert.ok(git('consegna/x.html')); assert.ok(!git('clienti/battente/1-brief.json')); });
 test('frasi fatte: prende quelle vere e lascia stare le altre', () => { const presa = (s) => VIETATE.some(([re]) => re.test(s)); for (const s of ['Leader nel settore', 'soluzioni innovative', 'un servizio a 360°', 'Scopri di più', 'risultati garantiti', 'Bolletta zero', 'prezzo — subito']) assert.ok(presa(s), s); for (const s of ['Il tetto guarda solo a nord.', 'Costa 1.500 €', 'Se la vecchia rende di più, tieni la vecchia.', 'Apri, chiudi, ascolti.']) assert.ok(!presa(s), s); });
 test('confronto: chi vince, e quando non si può dire', () => {

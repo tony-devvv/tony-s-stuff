@@ -1,7 +1,7 @@
 // Il cancello: se una di queste regole non passa, la pagina non si pubblica.
 //   npm run controlla [slug]
 import fs from 'node:fs'; import path from 'node:path';
-import { progetto, clienti, contrasto, hex, testoVisibile, esiste } from './lib.mjs';
+import { progetto, clienti, contrasto, hex, testoVisibile, esiste, leggi } from './lib.mjs';
 import { VIETATE } from './moduli/frasi.js';
 
 const NUMERO = /(?:€\s?)?\d[\d.,]*(?:\s?[–-]\s?\d[\d.,]*)?\s?(?:€|euro\b|%|kWh\b|kW\b|dB\b|cm\b|anni\b|giorni\b)/g;
@@ -40,6 +40,20 @@ export function esamina(slug) {
   // Pagina
   for (const t of tutto.match(/<img[^>]*>/g) || []) { if (!/\salt=/.test(t)) no.push(`immagine senza alt: ${t.slice(0, 80)}`); if (!/\swidth=/.test(t)) no.push(`immagine senza misure: ${t.slice(0, 80)}`); const s = t.match(/src="([^"]+)"/)?.[1]; if (s && !/^(https?:|data:)/.test(s) && !esiste(path.join(p.pagina, s))) no.push(`immagine mancante: ${s}`); }
   if (/<button(?![^>]*type=)/.test(tutto)) no.push('bottone senza type');
+  // Niente di terzi senza che lo si sappia: caratteri in casa, niente script altrui, niente cookie
+  const fc = path.join(p.marchioDir, 'caratteri'), dc = esiste(path.join(fc, 'caratteri.css')) ? fs.readFileSync(path.join(fc, 'caratteri.css'), 'utf8') : '';
+  if (!dc.includes(`/* da: ${m.caratteri.google} */`)) no.push(`caratteri: mancano o non sono quelli del marchio, lancia npm run caratteri -- ${slug}`);
+  if (dc && !fs.readdirSync(fc).some((f) => f.startsWith('LICENZA-'))) no.push('caratteri: manca la licenza');
+  const file2 = (d) => (esiste(d) ? fs.readdirSync(d, { recursive: true }).filter((f) => /\.(html|js|css)$/.test(f)).map((f) => [f, fs.readFileSync(path.join(d, f), 'utf8')]) : []);
+  for (const [f, t] of file2(p.pagina)) { const x = t.match(/<(?:script|iframe|link|img|video|source)[^>]*(?:src|href)=["'](?:https?:)?\/\/[^"']+|fonts\.g(?:oogleapis|static)\.com|(?:import|url)\s*\(?\s*["']?https?:\/\/[^"')]+|googletagmanager|connect\.facebook/); if (x && !b.terzi) no.push(`terze parti: ${f} chiama ${x[0].slice(0, 90)}. Chi visita non lo sa: toglilo, o scrivi in brief.terzi chi è, perché, e dove si dà il consenso`); if (/document\.cookie|localStorage|sessionStorage/.test(t) && !b.terzi) no.push(`cookie o archivio nel browser in ${f}: va dichiarato in brief.terzi e nell'informativa`); }
+  for (const t of tutto.match(/<input[^>]*type="checkbox"[^>]*>/g) || []) if (/\schecked/.test(t)) no.push('consenso già spuntato: deve farlo chi legge');
+  if (/<form[^>]*data-modulo/.test(tutto) && !/data-regola="consenso"/.test(tutto)) no.push('modulo senza consenso');
+  // L'agenzia: i dati si raccolgono solo quando c'è scritto chi ne risponde
+  if (p.agenzia) { const l = leggi(path.join(p.marchioDir, 'legale.json')), acceso = l.attivo || process.env.RICHIESTE_ATTIVE === '1' || /endpoint:\s*['"`][^'"`]+/.test(js); if (acceso) { if (!l.attivo) no.push('legale.json: il modulo è collegato ma "attivo" è falso, e la privacy direbbe il contrario'); for (const k of ['titolare', 'sede', 'partitaIva', 'contatto', 'conservazioneMesi', 'rimborsi']) if (!l[k]) no.push(`legale.json: manca ${k}, serve prima di raccogliere dati`); } }
+  // Prezzi per i privati: l'IVA si dice, e dev'essere già dentro. L'agenzia vende solo ad aziende.
+  const conPrezzi = (tutto + js).replace(/ragioneSociale:.*|<!--[\s\S]*?-->|^\s*\/\/.*$/gm, ' ');
+  if (!p.agenzia && !b.soloAziende && /€|euro\(/.test(conPrezzi)) { if (/IVA esclus|\+ ?IVA|oltre IVA/i.test(conPrezzi)) no.push('prezzi: ai privati si mostrano IVA inclusa'); else if (!/IVA[^.<']{0,40}(?:compres|inclus)|(?:montaggio|trasporto) e IVA/i.test(conPrezzi)) no.push('prezzi: la pagina non dice se l’IVA è compresa'); }
+  if (b.tipo === 'cliente' && (b.daConfermare || []).length) no.push(`cliente vero: ${b.daConfermare.length} cose ancora da confermare nel brief`);
   // Clienti veri: niente lancio senza dati legali e senza un posto dove arrivano i contatti
   if (b.tipo === 'cliente') { for (const k of ['ragioneSociale', 'privacyUrl', 'endpoint']) if (!new RegExp(`${k}:\\s*['"\`][^'"\`]+`).test(js)) no.push(`cliente vero: manca ${k} in config.js`); for (const k of ['marchio', 'copione']) if (b.approvato?.[k] !== true) no.push(`cliente vero: ${k} non ancora approvato dal cliente (1-brief.json, approvato.${k})`); }
   // Proposte: l'azienda non sa ancora niente, quindi la bozza non raccoglie dati e dice da quando sono i prezzi

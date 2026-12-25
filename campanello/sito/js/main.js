@@ -3,9 +3,6 @@ import { modulo } from '../m/modulo.js';
 import { VIETATE } from '../m/frasi.js';
 import { CONFIG as C } from './config.js';
 
-if (C.privacyUrl) { const a = $('[data-privacy]'); a.href = C.privacyUrl; a.hidden = false; }
-if (C.ragioneSociale) { const p = $('[data-ragione]'); p.textContent = C.ragioneSociale; p.hidden = false; }
-$('[data-demo]').hidden = !C.anteprima;
 
 /* ---- il gesto del marchio: ogni riga si allarga finché riempie il suo spazio ---- */
 function riempi(el) {
@@ -29,10 +26,10 @@ $$('.targhette a').forEach((a) => a.addEventListener('click', ronza));
 }
 
 /* ---- stesso testo, tre marchi ---- */
-const CARATTERI = { disopra: 'family=Gabarito:wght@700&family=Wix+Madefor+Text:wght@400;700', mezzogiorno: 'family=Dela+Gothic+One&family=Kumbh+Sans:wght@400;700', battente: 'family=Geologica:wght@200..700' }, caricati = new Set();
-const carica = (m) => { if (caricati.has(m)) return; caricati.add(m); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?${CARATTERI[m]}&display=swap`; document.head.append(l); };
+const PROVINI = ['disopra', 'mezzogiorno', 'battente'], caricati = new Set();
+const carica = (m) => { if (caricati.has(m)) return; caricati.add(m); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `demo/${m}/caratteri/caratteri.css`; document.head.append(l); };
 $$('[data-marchio]').forEach((b) => b.addEventListener('click', () => { carica(b.dataset.marchio); $('.provino').dataset.provino = b.dataset.marchio; $$('[data-marchio]').forEach((x) => x.setAttribute('aria-pressed', x === b)); evento('cambia_marchio', { marchio: b.dataset.marchio }); }));
-new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { Object.keys(CARATTERI).forEach(carica); o.disconnect(); } }, { rootMargin: '600px' }).observe($('.provino'));
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { PROVINI.forEach(carica); o.disconnect(); } }, { rootMargin: '600px' }).observe($('.provino'));
 
 /* ---- prova il testo ---- */
 const testo = $('#testo');
@@ -48,4 +45,4 @@ testo.addEventListener('input', esamina); testo.addEventListener('change', () =>
 
 /* ---- modulo: il nome compare sulla targhetta mentre lo scrivi ---- */
 const targa = $('[data-targa]'); $('#azienda').addEventListener('input', (e) => { targa.textContent = e.target.value.trim() || 'La tua azienda'; targa.closest('.targhettona').classList.toggle('accesa', !!e.target.value.trim()); riempi(targa); });
-modulo($('[data-modulo]'), { endpoint: C.endpoint, riuscita: ['Abbiamo sentito suonare', 'Leggiamo le tue risposte e ti ricontattiamo al recapito che hai lasciato.'] });
+modulo($('[data-modulo]'), { endpoint: C.endpoint, prova: 'Il sito è ancora in anteprima: quello che hai scritto non è uscito dal tuo browser. Quando sarà attivo arriverebbe questo:', riuscita: ['Abbiamo sentito suonare', 'Leggiamo le tue risposte e ti ricontattiamo al recapito che hai lasciato.'] });

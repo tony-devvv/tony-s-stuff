@@ -5,15 +5,8 @@ import { RADICE, esiste } from './lib.mjs';
 
 const TIPI = { webp: 'image/webp', svg: 'image/svg+xml', jpg: 'image/jpeg', png: 'image/png', woff2: 'font/woff2', mp4: 'video/mp4' };
 const dentro = (f) => `data:${TIPI[f.split('.').pop()]};base64,${fs.readFileSync(f).toString('base64')}`;
-/** Google manda il woff2 solo a chi si presenta come un browser recente. Bastano i caratteri latini. */
-async function caratteri(url) {
-  const css = await (await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' } })).text();
-  const latini = css.split('/*').filter((b) => /^ latin \*\//.test(b)).map((b) => b.slice(b.indexOf('@')).trim()); if (!latini.length) throw new Error('caratteri non trovati: ' + url);
-  return (await Promise.all(latini.map(async (b) => { const u = b.match(/url\((https:[^)]+)\)/)[1], d = Buffer.from(await (await fetch(u)).arrayBuffer()); return b.replace(u, `data:font/woff2;base64,${d.toString('base64')}`); }))).join('\n');
-}
 export async function unFile(html, cartella) {
   const qui = (r) => path.join(cartella, r);
-  const font = html.match(/<link[^>]+href="(https:\/\/fonts\.googleapis\.com\/css2[^"]+)"[^>]*>/); if (font) { const css = await caratteri(font[1].replaceAll('&amp;', '&')); html = html.replace(/<link[^>]+fonts\.(googleapis|gstatic)\.com[^>]*>\s*/g, '').replace('</title>', () => `</title>\n<style>${css}</style>`); }
   html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, f) => `<style>${fs.readFileSync(qui(f), 'utf8').replace(/url\(["']?([^)"']+\.\w+)["']?\)/g, (t, u) => /^(data|https?):/.test(u) ? t : `url(${dentro(path.join(path.dirname(qui(f)), u))})`)}</style>`);
   const codice = html.match(/<script type="module" src="([^"]+)"><\/script>/);
   if (codice) {

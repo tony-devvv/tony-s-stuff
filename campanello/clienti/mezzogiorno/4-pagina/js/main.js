@@ -39,7 +39,7 @@ function disegnaConto() {
   $('[data-usata]').textContent = `Usi in casa il ${perc}%, e non compri ${eur10(k.bollettaTolta)} di energia`;
   $('[data-venduta]').textContent = `Vendi il ${100 - perc}%, e incassi ${eur10(k.incasso)}`;
   const dl = $('[data-righe]'); dl.replaceChildren();
-  for (const [a, b] of [['Impianto', `${num(r.kw, r.kw % 1 ? 1 : 0)} kW${s.batteria === 'si' ? ' + batteria' : ''}`], ['Costo, chiavi in mano', `${eur100(k.da).replace('\u00a0€', '')} – ${eur100(k.a)}`], [`Detrazione se paghi nel ${r.anno}`, `${Math.round(r.aliquota * 100)}%`], ['Rientri in', fasciaAnni(k.rientro)]]) { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); dl.append(d); }
+  for (const [a, b] of [['Impianto', `${num(r.kw, r.kw % 1 ? 1 : 0)} kW${s.batteria === 'si' ? ' + batteria' : ''}`], ['Costo, montaggio e IVA compresi', `${eur100(k.da).replace('\u00a0€', '')} – ${eur100(k.a)}`], [`Detrazione se paghi nel ${r.anno}`, `${Math.round(r.aliquota * 100)}%`], ['Rientri in', fasciaAnni(k.rientro)]]) { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); dl.append(d); }
   $('[data-ipotesi]').replaceChildren(...[
     `L’energia che non compri vale ${num(C.energia, 2)} € per kWh. Quella che vendi vale ${num(C.vendita, 4)} €, il minimo garantito dal GSE per il 2026.`,
     `Con ${euro(s.bolletta)} al mese consumi circa ${num(Math.round(r.consumo / 100) * 100)} kWh l’anno. L’impianto ne produce ${num(Math.round(r.produzione / 100) * 100)}.`,

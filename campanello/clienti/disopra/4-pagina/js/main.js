@@ -59,7 +59,7 @@ function disegnaConto() {
   if (!p) return;
   $('[data-nome]').textContent = NOMI[p.scala] + (p.esterno ? ', all’aperto' : '');
   $('[data-cifra]').textContent = fascia(p.da, p.a);
-  $('[data-nota]').textContent = p.esterno ? 'Fascia indicativa. All’aperto di solito si sale un po’, per i materiali che reggono pioggia e sole.' : 'Fascia indicativa, montascale a poltroncina.';
+  $('[data-nota]').textContent = p.esterno ? 'Fascia indicativa, IVA e montaggio compresi. All’aperto di solito si sale un po’, per i materiali che reggono pioggia e sole.' : 'Fascia indicativa per un montascale a poltroncina, IVA e montaggio compresi.';
   const box = $('[data-detr]'); box.replaceChildren();
   if (!s.chi) box.append(el('p', 'invito', 'Dicci chi paga e ti mostriamo quanto torna indietro con la detrazione.'));
   p.detrazioni.forEach((d) => {
@@ -154,7 +154,7 @@ cm.addEventListener('input', disegnaPianta);
     if (male.length) { f[male[0]].focus(); return; }
     const p = preventivo(scelte(), oggi, CONFIG);
     const dati = { nome: f.nome.value.trim(), telefono: f.telefono.value.trim(), cap: f.cap.value.trim(), quando: f.quando.value, larghezza_cm: +cm.value, ...scelte(), stima: p ? fascia(p.da, p.a) : null,
-      campagna: Object.fromEntries([...params].filter(([k]) => /^utm_|^fbclid$/.test(k))), inviata: new Date().toISOString() };
+      campagna: Object.fromEntries([...params].filter(([k]) => /^utm_/.test(k))), inviata: new Date().toISOString() };
     const testo = `${dati.nome}, ${dati.telefono}\nCAP ${dati.cap}, chiamare ${{ mattina: 'di mattina', pomeriggio: 'di pomeriggio', sera: 'dopo le 18' }[dati.quando]}\n${p ? `${NOMI[p.scala]}, ${dati.stima}` : 'Scala non indicata'}`;
     if (!CONFIG.endpoint) { mostra('La richiesta non è partita', 'Questa è una pagina dimostrativa e non è collegata a nessuno. In quella vera arriverebbe questo:', testo, false); return; }
     const b = $('button[type=submit]', f); b.disabled = true; b.textContent = 'Invio in corso';

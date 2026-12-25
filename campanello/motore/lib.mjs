@@ -31,7 +31,14 @@ export const hex = (m, id) => { const c = m.colori.find((k) => k.id === id); if 
 export function gettoni(m) {
   return ':root{' + m.colori.map((c) => `--${c.id}:${c.hex}`).join(';') + `;--titoli:${m.caratteri.titoli.css};--testo:${m.caratteri.testo.css};--r:${m.forma.raggio};color-scheme:light}`;
 }
-export const linkCaratteri = (m) => `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${m.caratteri.google.replace(/&/g, '&amp;')}&amp;display=swap">`;
+/** I caratteri stanno nella cartella del marchio (npm run caratteri): chi visita non passa da Google. */
+export const linkCaratteri = (radice = '') => `<link rel="stylesheet" href="${radice}caratteri/caratteri.css">`;
+const GIORNO = (d) => new Date(d + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+/** Riempie {{campo}} e tiene {{#attivo}} oppure {{#bozza}} secondo marchio/legale.json. */
+export function conLegale(t, l) {
+  const tieni = l.attivo ? 'attivo' : 'bozza', butta = l.attivo ? 'bozza' : 'attivo';
+  return t.replace(new RegExp(`{{#${butta}}}[\\s\\S]*?{{/${butta}}}\\n?`, 'g'), '').replaceAll(`{{#${tieni}}}`, '').replaceAll(`{{/${tieni}}}`, '').replace(/{{(\w+)}}/g, (_, k) => { const v = k === 'aggiornata' ? GIORNO(l[k]) : l[k]; if (!v) throw new Error(`marchio/legale.json: manca ${k}`); return esc(v); });
+}
 
 /** Testo visibile di un pezzo di HTML, una riga per blocco. */
 export const testoVisibile = (h) => h.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<\/(p|h\d|li|b|dt|dd|td|th|summary|button|a|label|legend|figcaption|option|div)>/g, '\n').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/[ \t]+/g, ' ').split('\n').map((r) => r.trim()).filter(Boolean);

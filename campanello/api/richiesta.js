@@ -13,7 +13,7 @@ export async function POST(req) {
   if (d.azienda.length < 2 || d.nome.length < 2 || d.recapito.length < 6 || x.consenso !== true) return risposta({ errore: 'campi' }, 422);
   if (process.env.RICHIESTE_ATTIVE !== '1' || !process.env.BLOB_READ_WRITE_TOKEN) return risposta({ prova: true, messaggio: 'Il sito è ancora in anteprima e non salva i dati. Quando sarà attivo arriverebbe questo:' }, 503);
   const id = new Date().toISOString().slice(0, 10) + '-' + randomUUID().slice(0, 8);
-  const campagna = Object.fromEntries(Object.entries(x.campagna || {}).filter(([k, v]) => /^utm_[a-z]+$|^fbclid$/.test(k) && typeof v === 'string').map(([k, v]) => [k, v.slice(0, 200)]));
+  const campagna = Object.fromEntries(Object.entries(x.campagna || {}).filter(([k, v]) => /^utm_[a-z]+$/.test(k) && typeof v === 'string').map(([k, v]) => [k, v.slice(0, 200)]));
   const { put } = await import('@vercel/blob');
   await put(`richieste/${id}.json`, JSON.stringify({ id, ricevuta: new Date().toISOString(), ...d, campagna }), { access: 'private', contentType: 'application/json', addRandomSuffix: false });
   // Avviso facoltativo (Make, Zapier, Slack): solo che c'è una richiesta, senza dati personali.

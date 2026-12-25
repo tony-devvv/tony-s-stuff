@@ -35,7 +35,7 @@ export function modulo(f, { endpoint, extra = () => ({}), riuscita, prova = 'Que
     if (!endpoint) return mostra('La richiesta non è partita', prova, righe);
     bottone.disabled = true; bottone.textContent = 'Invio in corso';
     try {
-      const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...dati, consenso: true, tempo: Date.now() - nato, campagna: Object.fromEntries([...params].filter(([k]) => /^utm_|^fbclid$/.test(k))) }) });
+      const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...dati, consenso: true, tempo: Date.now() - nato, campagna: Object.fromEntries([...params].filter(([k]) => /^utm_/.test(k))) }) });
       const x = await r.json().catch(() => ({}));
       if (r.status === 503 && x.prova) mostra('La richiesta non è partita', x.messaggio, righe);
       else if (!r.ok) throw new Error(r.status);

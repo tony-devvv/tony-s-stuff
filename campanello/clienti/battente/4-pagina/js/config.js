@@ -3,11 +3,11 @@ export const CONFIG = {
   dimostrazione: true,
   telefono: '', ragioneSociale: '', privacyUrl: '',
   endpoint: '', // dove arrivano le richieste (POST JSON). Vuoto = non parte, e la pagina lo dice.
-  // Fasce in euro per finestra in PVC, montata, IVA esclusa.
+  // Fasce in euro per finestra in PVC, montata, IVA inclusa al 22%, arrotondate ai 50 € sopra. In casa una parte può scendere al 10%.
   tipi: [
-    { id: 'una', nome: 'Un’anta', plurale: 'a un’anta', misura: 'bagno, cucina', prezzo: [600, 900], inizio: 1 },
-    { id: 'due', nome: 'Due ante', plurale: 'a due ante', misura: 'camera, soggiorno', prezzo: [1000, 1500], inizio: 3 },
-    { id: 'porta', nome: 'Portafinestra', plurale: 'portefinestre', misura: 'balcone, terrazzo', prezzo: [1500, 2200], inizio: 1 },
+    { id: 'una', nome: 'Un’anta', plurale: 'a un’anta', misura: 'bagno, cucina', prezzo: [750, 1100], inizio: 1 },
+    { id: 'due', nome: 'Due ante', plurale: 'a due ante', misura: 'camera, soggiorno', prezzo: [1250, 1850], inizio: 3 },
+    { id: 'porta', nome: 'Portafinestra', plurale: 'portefinestre', misura: 'balcone, terrazzo', prezzo: [1850, 2700], inizio: 1 },
   ],
   telaio: { pvc: 1, alluminio: 1.3 },
   vetri: { singolo: 25, doppio: 31, acustico: 40 }, // decibel tipici di laboratorio

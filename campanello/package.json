@@ -14,6 +14,8 @@
     "prova": "node --test prove/*.test.mjs clienti/*/prove/*.test.js",
     "prova:pagine": "node motore/costruisci.mjs && node prove/pagine.mjs && node clienti/disopra/prove/ui.mjs",
     "foto": "node motore/costruisci.mjs && node motore/foto.mjs",
+    "caratteri": "node motore/caratteri.mjs",
+    "cancella": "node motore/cancella.mjs",
     "esporta": "node motore/esporta.mjs",
     "video": "node motore/video.mjs",
     "kit": "node motore/kit.mjs",

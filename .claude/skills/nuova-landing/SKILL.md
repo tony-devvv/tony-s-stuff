@@ -45,6 +45,8 @@ Lavori in `campanello/`. Una cartella per cliente, cinque file numerati, sempre 
 - Non copiare la struttura visiva di un'altra demo: cambia la prima schermata e l'oggetto con cui si gioca.
 - Una sola animazione che spiega qualcosa. Suono solo dopo un gesto. Rispetta `prefers-reduced-motion`.
 - Mai: clienti, recensioni, numeri o scadenze inventati; promesse di risultato; urgenza finta.
+- Niente cookie, script o caratteri presi da altri siti: `npm run caratteri -- <slug>` dopo le linee guida. Se servono statistiche o pixel si scrive `terzi` nel brief e si aggiunge il consenso, con Rifiuta facile quanto Accetta.
+- Prezzi per i privati sempre IVA inclusa, con quello che resta fuori scritto accanto.
 - La pagina non finge mai: se il modulo non è collegato, lo dice.
 
 ## 5. Controlli, tutti
