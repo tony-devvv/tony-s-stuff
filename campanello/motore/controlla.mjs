@@ -51,7 +51,7 @@ export function esamina(slug) {
   // L'agenzia: i dati si raccolgono solo quando c'è scritto chi ne risponde
   if (p.agenzia) { const l = leggi(path.join(p.marchioDir, 'legale.json')), acceso = l.attivo || process.env.RICHIESTE_ATTIVE === '1' || /endpoint:\s*['"`][^'"`]+/.test(js); if (acceso) { if (!l.attivo) no.push('legale.json: il modulo è collegato ma "attivo" è falso, e la privacy direbbe il contrario'); for (const k of ['titolare', 'sede', 'partitaIva', 'contatto', 'conservazioneMesi', 'rimborsi']) if (!l[k]) no.push(`legale.json: manca ${k}, serve prima di raccogliere dati`); } }
   // Prezzi per i privati: l'IVA si dice, e dev'essere già dentro. L'agenzia vende solo ad aziende.
-  const conPrezzi = (tutto + js).replace(/ragioneSociale:.*|<!--[\s\S]*?-->|^\s*\/\/.*$/gm, ' ');
+  const conPrezzi = (tutto + js).replace(/ragioneSociale:.*|<!--[\s\S]*?-->|^\s*\/\/.*$/gm, ' ').replace(/<\/?[a-z][^>]*>/gi, ' ').replace(/\s+/g, ' ');
   if (!p.agenzia && !b.soloAziende && /€|euro\(/.test(conPrezzi)) { if (/IVA esclus|\+ ?IVA|oltre IVA/i.test(conPrezzi)) no.push('prezzi: ai privati si mostrano IVA inclusa'); else if (!/IVA[^.<']{0,40}(?:compres|inclus)|(?:montaggio|trasporto) e IVA/i.test(conPrezzi)) no.push('prezzi: la pagina non dice se l’IVA è compresa'); }
   if (b.tipo === 'cliente' && (b.daConfermare || []).length) no.push(`cliente vero: ${b.daConfermare.length} cose ancora da confermare nel brief`);
   // Clienti veri: niente lancio senza dati legali e senza un posto dove arrivano i contatti
